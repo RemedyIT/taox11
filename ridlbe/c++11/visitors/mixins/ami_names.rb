@@ -132,7 +132,7 @@ module IDL
       def bases
         super.each do |intf|
           # make sure to do this only once
-          intf.class_eval { include AmiNames } unless intf.singleton_class.included_modules.include?(AmiNames)
+          intf.singleton_class.include(AmiNames) unless intf.singleton_class.included_modules.include?(AmiNames)
         end
       end
 
@@ -141,7 +141,7 @@ module IDL
       def ancestors
         super.each do |intf|
           # make sure to do this only once
-          intf.class_eval { include AmiNames } unless intf.singleton_class.included_modules.include?(AmiNames)
+          intf.singleton_class.include(AmiNames) unless intf.singleton_class.included_modules.include?(AmiNames)
         end
       end
     end # AmiNames
@@ -153,7 +153,7 @@ module IDL
         intf = super(interface_for_att)
         if intf.is_a?(InterfaceVisitor) # not for value types
           # make sure to do this only once
-          intf.class_eval { include AmiNames } unless intf.singleton_class.included_modules.include?(AmiNames)
+          intf.singleton_class.include(AmiNames) unless intf.singleton_class.included_modules.include?(AmiNames)
         end
         intf
       end
@@ -164,7 +164,7 @@ module IDL
         intf = super
         if intf.is_a?(InterfaceVisitor) # not for value types
           # make sure to do this only once
-          intf.class_eval { include AmiNames } unless intf.singleton_class.included_modules.include?(AmiNames)
+          intf.singleton_class.include(AmiNames) unless intf.singleton_class.included_modules.include?(AmiNames)
         end
         intf
       end

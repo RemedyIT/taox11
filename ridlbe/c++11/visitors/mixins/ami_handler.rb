@@ -159,7 +159,7 @@ module IDL
       # Overloads standard #operations to add AmiMember
       def operations
         super.each do |op|
-          op.class_eval { include AmiMember } unless op.singleton_class.included_modules.include?(AmiMember)
+          op.singleton_class.include(AmiMember) unless op.singleton_class.included_modules.include?(AmiMember)
         end
       end
 
@@ -167,7 +167,7 @@ module IDL
       # Overloads standard #all_operations to add AmiMember
       def all_operations (inc_implicit = false)
         super(inc_implicit).each do |op|
-          op.class_eval { include AmiMember } unless op.singleton_class.included_modules.include?(AmiMember)
+          op.singleton_class.include(AmiMember) unless op.singleton_class.included_modules.include?(AmiMember)
         end
       end
 
@@ -175,7 +175,7 @@ module IDL
       # Overloads standard #attributes to add AmiMember
       def attributes
         super.each do |op|
-          op.class_eval { include AmiMember } unless op.singleton_class.included_modules.include?(AmiMember)
+          op.singleton_class.include(AmiMember) unless op.singleton_class.included_modules.include?(AmiMember)
         end
       end
 
@@ -183,7 +183,7 @@ module IDL
       # Overloads standard #all_attributes to add AmiMember
       def all_attributes
         super.each do |op|
-          op.class_eval { include AmiMember } unless op.singleton_class.included_modules.include?(AmiMember)
+          op.singleton_class.include(AmiMember) unless op.singleton_class.included_modules.include?(AmiMember)
         end
       end
 
@@ -206,7 +206,7 @@ module IDL
       def bases
         @bases ||= node.bases.collect do |base|
           visitor(InterfaceVisitor) do |v|
-            v.class_eval { include AmiHandler }
+            v.singleton_class.include(AmiHandler)
             v.visit(base)
           end unless base.is_abstract? # leave out abstract bases
         end.compact
@@ -215,7 +215,7 @@ module IDL
       def ancestors
         @ancestors ||= collect_ancestors([], node).collect do |ancestor|
           visitor(InterfaceVisitor) do |v|
-            v.class_eval { include AmiHandler }
+            v.singleton_class.include(AmiHandler)
             v.visit(ancestor)
           end unless ancestor.is_abstract?  # leave out abstract bases
         end.compact
