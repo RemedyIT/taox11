@@ -503,6 +503,6 @@ module IDL
         println
         super
       end
-     end # AmiStubProxyHeaderSrvWriter
+    end # AmiStubProxyHeaderSrvWriter
   end # Cxx11
 end # IDL

@@ -165,7 +165,7 @@ module IDL
 
       ###
       # Overloads standard #all_operations to add AmiMember
-      def all_operations (inc_implicit = false)
+      def all_operations(inc_implicit = false)
         super(inc_implicit).each do |op|
           op.class_eval { include AmiMember } unless op.singleton_class.included_modules.include?(AmiMember)
         end

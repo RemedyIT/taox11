@@ -553,23 +553,23 @@ module IDL
     end
 
     class AmiStubSourceProxyObjRefTraitsWriter < AmiStubSourceBaseWriter
-       def initialize(output = STDOUT, opts = {})
-         super
-       end
+      def initialize(output = STDOUT, opts = {})
+        super
+      end
 
-       def pre_visit(_parser)
-         println
-         printiln('// generated from AmiStubSourceProxyObjRefTraitsWriter#pre_visit')
-       end
+      def pre_visit(_parser)
+        println
+        printiln('// generated from AmiStubSourceProxyObjRefTraitsWriter#pre_visit')
+      end
 
-       def post_visit(parser); end
+      def post_visit(parser); end
 
-       def enter_interface(node)
-         return unless needs_ami_generation?(node)
+      def enter_interface(node)
+        return unless needs_ami_generation?(node)
 
-         ami_handler_interface.visit_object_ref_traits(node)
-       end
-     end
+        ami_handler_interface.visit_object_ref_traits(node)
+      end
+    end
 
     class AmiStubSourceCDRWriter < AmiStubSourceBaseWriter
       def initialize(output = STDOUT, opts = {})
@@ -594,7 +594,7 @@ module IDL
         ami_handler_interface.visit_cdr(node)
         ami_interface.visit_amic_cdr(node)
       end
-     end # AmiStubProxySourceCDRWriter
+    end # AmiStubSourceCDRWriter
 
     class AmiStubSourceAnyOpWriter < AmiStubSourceBaseWriter
       def initialize(output = STDOUT, opts = {})

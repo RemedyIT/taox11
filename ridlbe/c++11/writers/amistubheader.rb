@@ -629,5 +629,5 @@ module IDL
         ami_handler_interface.visit_servant_traits(node)
       end
     end
-end # Cxx11
+  end # Cxx11
 end # IDL
