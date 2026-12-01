@@ -71,7 +71,7 @@ module IDL
       end
 
       def supports_concrete_interfaces?
-        node.supports_concrete_interfaces?
+        node.supports_concrete_interface?
       end
 
       def concrete_interface
