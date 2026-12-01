@@ -19,13 +19,13 @@ module IDL
 
       def ami_handler_interface
         intf = visitor(InterfaceVisitor)
-        intf.class_eval { include AmiHandler }
+        intf.singleton_class.include(AmiHandler)
         intf
       end
 
       def ami_handler_interface_with_ami_inheritance
         intf = visitor(InterfaceVisitor)
-        intf.class_eval do
+        intf.singleton_class.class_eval do
           include AmiHandler      # handler support
           include AmiInheritance  # add ami inheritance support
         end
@@ -34,19 +34,19 @@ module IDL
 
       def ami_interface
         intf = visitor(InterfaceVisitor)
-        intf.class_eval { include AmiNames }
+        intf.singleton_class.include(AmiNames)
         intf
       end
 
       def ami_operation
         op = visitor(OperationVisitor)
-        op.class_eval { include AmiMember }
+        op.singleton_class.include(AmiMember)
         op
       end
 
       def ami_attribute
         op = visitor(AttributeVisitor)
-        op.class_eval { include AmiMember }
+        op.singleton_class.include(AmiMember)
         op
       end
 
@@ -247,7 +247,7 @@ module IDL
         visitor(PreVisitor) do |v|
           ###
           # Overloads for this visitor only.
-          v.class_eval do
+          v.singleton_class.class_eval do
             def client_header
               File.basename(params[:idlfile], params[:idlext]) + params[:ami_pfx] + params[:stub_pfx] + '.h'
             end
@@ -516,7 +516,7 @@ module IDL
         intf = ami_handler_interface_with_ami_inheritance
         ###
         # Overload for this visitor only
-        intf.class_eval do
+        intf.singleton_class.class_eval do
           def supported_interface_ids
             @sup_intf_ids ||= (ancestors.collect { |ancestor| ancestor.ami_repository_id } << ami_repository_id)
           end
@@ -820,7 +820,7 @@ module IDL
         intf = ami_handler_interface_with_ami_inheritance
         ###
         # Overload for this visitor only
-        intf.class_eval do
+        intf.singleton_class.class_eval do
           def supported_interface_ids
             @sup_intf_ids ||= (ancestors.collect { |ancestor| ancestor.ami_repository_id } << ami_repository_id)
           end

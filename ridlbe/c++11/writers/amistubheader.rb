@@ -88,7 +88,7 @@ module IDL
 
         super
         visitor(PostVisitor) do |v|
-          v.class_eval do
+          v.singleton_class.class_eval do
             ###
             # Overload standard #stub_proxy for this visitor instance
             def stub_proxy_hdr
@@ -245,7 +245,7 @@ module IDL
         visitor(PreVisitor) do |v|
           ###
           # Overloads for this visitor only.
-          v.class_eval do
+          v.singleton_class.class_eval do
             def stub_export_include?
               !params[:amic_export_include].nil? || super
             end
