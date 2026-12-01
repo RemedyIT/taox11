@@ -34,7 +34,7 @@ module IDL
       end
 
       def anytypecode_hdr
-        File.basename(params[:output_anytypecode_header] || (File.basename(params[:idlfile], params[:idlext]) + params[:stub_pfx] + params[:anytypecode_pfx] + '.h'))
+        File.basename(params[:output_anytypecode_header] || (File.basename(params[:idlfile], params[:idlext]) + params[:anytypecode_pfx] + '.h'))
       end
 
       def stub_proxy_hdr
