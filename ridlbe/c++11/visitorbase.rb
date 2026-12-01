@@ -15,8 +15,6 @@ module IDL
     # driving methods.
     #
     class VisitorBase < Base::Visitor
-      visitor_type_id = :base
-
       def initialize(output, properties, writer)
         super
       end
@@ -272,8 +270,6 @@ module IDL
     #
     class NodeVisitorBase < VisitorBase
       include Base::NodeVisitorMethods
-
-      visitor_type_id = :node_base
 
       def initialize(output, properties, params)
         super
