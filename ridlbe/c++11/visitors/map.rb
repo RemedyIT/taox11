@@ -26,18 +26,12 @@ module IDL
         self._resolved_idltype.value_traits_cxx_typename
       end
 
+      # IDL4 maps have no CORBA TypeCode representation yet. The map TypeCode
+      # is rendered with the sequence TypeCode template which needs an element
+      # TypeCode; report a clear error instead of failing on a missing method.
       def basetype_scoped_cxx_typecode
-        self._resolved_idltype.basetype.is_standard_type? ?
-            "TAO_CORBA::#{self._resolved_idltype.basetype.cxx_typecode}" :
-            "__tao::#{self._resolved_idltype.basetype.scoped_cxx_typecode}"
-      end
-
-      def element_is_pod?
-        self._resolved_idltype.basetype.is_pod?
-      end
-
-      def element_is_reference?
-        self._resolved_idltype.basetype.is_reference?
+        IDL.fatal("ERROR: TypeCode/Any generation is not supported for IDL4 map #{node.scoped_name}; " +
+                  'use -St and -Sa to suppress TypeCode and Any support')
       end
 
       # template mapping
