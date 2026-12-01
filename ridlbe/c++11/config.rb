@@ -559,15 +559,13 @@ module IDL
           so_hdr = GenFile.new(options[:srv_output_hdr])
           IDL.push_production(:skel_header, ::IDL::Cxx11::ServantHeaderWriter.new(so_hdr, options))
         end
-      end
-      unless options[:no_servant_header]
-        if options[:srv_output_hdr]
+        if options[:srv_output_prx]
           so_prx = GenFile.new(options[:srv_output_prx])
           IDL.push_production(:skel_proxy, ::IDL::Cxx11::ServantProxyWriter.new(so_prx, options))
         end
       end
       unless options[:no_servant_code]
-        if options[:srv_output_hdr]
+        if options[:srv_output_src]
           so_src = GenFile.new(options[:srv_output_src])
           IDL.push_production(:skel_source, ::IDL::Cxx11::ServantSourceWriter.new(so_src, options))
         end
