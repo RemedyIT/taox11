@@ -93,6 +93,13 @@ demarshal_TAOX11_NAMESPACE_CORBA_TypeCode_sequence (
   if (_bound > 0 && length > _bound)
     return false;
 
+  // Every element takes at least one octet on the wire, so reject a length
+  // that exceeds the remaining data before allocating anything
+  if (length > _strm.length ())
+  {
+    return false;
+  }
+
   _seq.resize (length);
 
   for (_elem_type& _el : _seq)
