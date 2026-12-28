@@ -11,8 +11,8 @@ eval '(exit $?0)' && eval 'exec perl -S $0 ${1+"$@"}'
 use lib "$ENV{ACE_ROOT}/bin";
 
 my $ridl = "$ENV{X11_BASE_ROOT}/bin/ridlc";
-my $input_file = 'sequence_empty_struct.idl';
-my $output_file = 'sequence_empty_struct.output';
+my $input_file = shift || 'sequence_empty_struct.idl';
+my $output_file = "$input_file.output";
 
 unless (-e $ridl) {
   die "ERROR: Cannot find $ridl\n";

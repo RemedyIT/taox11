@@ -73,6 +73,9 @@ module IDL
           validate_type(idltype.basetype)
         when IDL::Type::Array
           validate_type(idltype.basetype)
+        when IDL::Type::Map
+          validate_type(idltype.keytype)
+          validate_type(idltype.valuetype)
         end
       end
 
