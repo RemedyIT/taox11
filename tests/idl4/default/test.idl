@@ -50,6 +50,38 @@ enum ColorNoDefaultLiteral {
 };
 typedef ColorNoDefaultLiteral ColorNoDefaultLiteralArray[5];
 
+@default("typedef string") typedef string DefaultString;
+@default("typedef wstring") typedef wstring DefaultWString;
+@default('t') typedef char DefaultChar;
+@default('t') typedef wchar DefaultWChar;
+@default(GREEN) typedef Color DefaultColor;
+
+struct DefaultValues {
+  @default("direct \"string\"") string string_value;
+  DefaultString typedef_string_value;
+  @default("direct wstring") wstring wstring_value;
+  DefaultWString typedef_wstring_value;
+  @default('d') char char_value;
+  DefaultChar typedef_char_value;
+  @default('d') wchar wchar_value;
+  DefaultWChar typedef_wchar_value;
+  @default(RED) Color color_value;
+  DefaultColor typedef_color_value;
+};
+
+interface DefaultAttributes {
+  @default("direct attribute string") attribute string string_value;
+  attribute DefaultString typedef_string_value;
+  @default("direct attribute wstring") attribute wstring wstring_value;
+  attribute DefaultWString typedef_wstring_value;
+  @default('a') attribute char char_value;
+  attribute DefaultChar typedef_char_value;
+  @default('a') attribute wchar wchar_value;
+  attribute DefaultWChar typedef_wchar_value;
+  @default(RED) attribute Color color_value;
+  attribute DefaultColor typedef_color_value;
+};
+
 struct Shape {
     Color color_red;
     ColorArray color_red_array;

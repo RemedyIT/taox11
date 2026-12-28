@@ -144,5 +144,43 @@ int main (int /*argc*/, char* /*argv*/[])
     }
   }
 
+  DefaultValues default_values;
+  if (default_values.string_value () != "direct \"string\"")
+  {
+    TAOX11_TEST_ERROR << "default_values.string_value() has an unexpected value" << std::endl;
+    ++retval;
+  }
+  if (default_values.typedef_string_value () != "typedef string")
+  {
+    TAOX11_TEST_ERROR << "default_values.typedef_string_value() has an unexpected value" << std::endl;
+    ++retval;
+  }
+  if (default_values.wstring_value () != L"direct wstring")
+  {
+    TAOX11_TEST_ERROR << "default_values.wstring_value() has an unexpected value" << std::endl;
+    ++retval;
+  }
+  if (default_values.typedef_wstring_value () != L"typedef wstring")
+  {
+    TAOX11_TEST_ERROR << "default_values.typedef_wstring_value() has an unexpected value" << std::endl;
+    ++retval;
+  }
+  if (default_values.char_value () != 'd' || default_values.typedef_char_value () != 't')
+  {
+    TAOX11_TEST_ERROR << "default_values char values have an unexpected value" << std::endl;
+    ++retval;
+  }
+  if (default_values.wchar_value () != L'd' || default_values.typedef_wchar_value () != L't')
+  {
+    TAOX11_TEST_ERROR << "default_values wchar values have an unexpected value" << std::endl;
+    ++retval;
+  }
+  if (default_values.color_value () != Color::RED ||
+      default_values.typedef_color_value () != Color::GREEN)
+  {
+    TAOX11_TEST_ERROR << "default_values color values have an unexpected value" << std::endl;
+    ++retval;
+  }
+
   return retval;
 }
