@@ -11,8 +11,10 @@ require 'ridlbe/c++11/writerbase'
 module IDL
   module Cxx11
     # Validate that generated sequence CDR code can establish a bound on the
-    # input consumed by every element. A sequence with a zero-size element
-    # cannot do that, and is therefore not supported by TAOX11 yet.
+    # input consumed by every element. An unbounded sequence of empty structs
+    # has a length on the wire but no per-element CDR data. The remaining CDR
+    # bytes therefore cannot bound its allocation, so TAOX11 does not support
+    # zero-size sequence element types until it has suitable resource limits.
     class SequenceValidationWriter < CxxCodeWriterBase
       def initialize(output = STDOUT, opts = {})
         super
