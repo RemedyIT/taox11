@@ -1,5 +1,6 @@
 #---------------------------------------------------------------------
 # @file   run_illegal_empty_sequence_test.pl
+# @author Johnny Willemsen
 #
 # @copyright Copyright (c) Remedy IT Expertise BV
 #---------------------------------------------------------------------

@@ -24,6 +24,8 @@
 
 namespace
 {
+  namespace tx = TAOX11_VERSIONED_NAMESPACE_NAME;
+
   void
   write_truncated_sequence (TAO_OutputCDR& out)
   {
@@ -39,7 +41,7 @@ namespace
     write_truncated_sequence (out);
 
     TAO_InputCDR in (out);
-    std::vector<TAOX11_NAMESPACE::IDL::traits<TAOX11_NAMESPACE::CORBA::Policy>::ref_type> seq (1);
+    std::vector<tx::IDL::traits<tx::CORBA::Policy>::ref_type> seq (1);
     return !TAO_VERSIONED_NAMESPACE_NAME::demarshal_TAOX11_NAMESPACE_CORBA_Policy_sequence (
         in, seq, 0) && seq.size () == 1;
   }
@@ -51,7 +53,7 @@ namespace
     write_truncated_sequence (out);
 
     TAO_InputCDR in (out);
-    std::vector<TAOX11_NAMESPACE::IDL::traits<TAOX11_NAMESPACE::CORBA::TypeCode>::ref_type> seq (1);
+    std::vector<tx::IDL::traits<tx::CORBA::TypeCode>::ref_type> seq (1);
     return !TAO_VERSIONED_NAMESPACE_NAME::demarshal_TAOX11_NAMESPACE_CORBA_TypeCode_sequence (
         in, seq, 0) && seq.size () == 1;
   }

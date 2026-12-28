@@ -1,5 +1,6 @@
 #--------------------------------------------------------------------
 # @file    sequence_validation.rb
+# @author  Johnny Willemsen
 #
 # @brief   Validation for unsupported sequence element types
 #
@@ -16,6 +17,8 @@ module IDL
       def initialize(output = STDOUT, opts = {})
         super
         self.disable_scope_tracking = true
+        @zero_cdr_sizes = {}
+        @zero_cdr_sizes_in_progress = {}
       end
 
       def visit_typedef(node)
@@ -71,21 +74,26 @@ module IDL
         end
       end
 
-      def zero_cdr_size?(idltype, visited = [])
+      def zero_cdr_size?(idltype)
         idltype = idltype.resolved_type
-        return zero_cdr_size?(idltype.basetype, visited) if idltype.is_a?(IDL::Type::Array)
+        return zero_cdr_size?(idltype.basetype) if idltype.is_a?(IDL::Type::Array)
         return false unless idltype.is_a?(IDL::Type::Struct)
 
         node = idltype.node
-        return false if visited.include?(node)
+        return false unless node.is_defined?
+        return @zero_cdr_sizes[node] if @zero_cdr_sizes.key?(node)
+        return false if @zero_cdr_sizes_in_progress.key?(node)
 
-        visited << node
-        base_is_empty = node.base.nil? || zero_cdr_size?(node.base.idltype, visited)
-        members_are_empty = node.members.all? do |member|
-          member.annotations[:optional].first.nil? && zero_cdr_size?(member.idltype, visited)
+        @zero_cdr_sizes_in_progress[node] = true
+        begin
+          base_is_empty = node.base.nil? || zero_cdr_size?(node.base.idltype)
+          members_are_empty = node.members.all? do |member|
+            member.annotations[:optional].first.nil? && zero_cdr_size?(member.idltype)
+          end
+          @zero_cdr_sizes[node] = base_is_empty && members_are_empty
+        ensure
+          @zero_cdr_sizes_in_progress.delete(node)
         end
-        visited.pop
-        base_is_empty && members_are_empty
       end
     end
   end

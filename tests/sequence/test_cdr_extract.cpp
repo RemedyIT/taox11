@@ -74,7 +74,7 @@ namespace
   bool rejects_truncated ()
   {
     std::vector<T> seq (1);
-    TAOX11_IDL::bounded_vector<T, 2000> bounded_seq (1);
+    TAOX11_VERSIONED_NAMESPACE_NAME::IDL::bounded_vector<T, 2000> bounded_seq (1);
     return !extract<T> (1000, 0, seq) && seq.size () == 1 &&
            !extract<T> (1000, 8, seq) && seq.size () == 1 &&
            !extract<T> (1000, 0, bounded_seq) && bounded_seq.size () == 1 &&
@@ -86,7 +86,7 @@ bool
 test_cdr_extract ()
 {
   std::vector<Element> seq;
-  TAOX11_IDL::bounded_vector<Element, 2000> bounded_seq;
+  TAOX11_VERSIONED_NAMESPACE_NAME::IDL::bounded_vector<Element, 2000> bounded_seq;
 
   // No element may be constructed when the length exceeds the available data
   if (extract<Element> (1000, 999, seq) ||
