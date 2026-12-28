@@ -36,7 +36,7 @@ module Test
   const string s_val = "text";
   const string s_escape = "\x01A";
   const string s_quote = "\\\"";
-  const string s_utf8 = "café";
+  const string s_latin1 = "caf\351";
   const wstring ws_val = L"widestring\n \xbf \ufe0e";
   const wstring ws_oct = L"\1011";
   const wstring ws_hex = L"\x41BC";

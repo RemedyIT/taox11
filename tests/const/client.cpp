@@ -34,7 +34,7 @@ const bool test_b_val = true;
 const std::string test_s_val = "text";
 const std::string test_s_escape = "\001A";
 const std::string test_s_quote = "\\\"";
-const std::string test_s_utf8 = "café";
+const std::string test_s_latin1 = "caf\u00E9";
 const std::wstring test_ws_val = L"widestring\n \xbf \ufe0e";
 const std::wstring test_ws_oct = L"A1";
 const std::wstring test_ws_hex = L"ABC";
@@ -159,7 +159,7 @@ int main(int, char*[])
       ++result;
     }
     if (Test::s_escape != test_s_escape || Test::s_quote != test_s_quote ||
-        Test::s_utf8 != test_s_utf8)
+        Test::s_latin1 != test_s_latin1)
     {
       TAOX11_TEST_ERROR << "ERROR: Test string constants have an unexpected value" << std::endl;
       ++result;
