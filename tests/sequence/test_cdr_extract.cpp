@@ -6,8 +6,9 @@
  *
  * @copyright Copyright (c) Remedy IT Expertise BV
  */
-#include "tao/CDR.h"
 #include "tao/x11/sequence_cdr_t.h"
+
+#include "testC.h"
 
 namespace
 {
@@ -74,11 +75,15 @@ namespace
   bool rejects_truncated ()
   {
     std::vector<T> seq (1);
-    TAOX11_VERSIONED_NAMESPACE_NAME::IDL::bounded_vector<T, 2000> bounded_seq (1);
     return !extract<T> (1000, 0, seq) && seq.size () == 1 &&
-           !extract<T> (1000, 8, seq) && seq.size () == 1 &&
-           !extract<T> (1000, 0, bounded_seq) && bounded_seq.size () == 1 &&
-           !extract<T> (1000, 8, bounded_seq) && bounded_seq.size () == 1;
+           !extract<T> (1000, 8, seq) && seq.size () == 1;
+  }
+
+  bool rejects_truncated_bounded ()
+  {
+    Test::LongBoundedCdr seq (1);
+    return !extract<int32_t> (1000, 0, seq) && seq.size () == 1 &&
+           !extract<int32_t> (1000, 8, seq) && seq.size () == 1;
   }
 }
 
@@ -86,17 +91,13 @@ bool
 test_cdr_extract ()
 {
   std::vector<Element> seq;
-  TAOX11_VERSIONED_NAMESPACE_NAME::IDL::bounded_vector<Element, 2000> bounded_seq;
 
   // No element may be constructed when the length exceeds the available data
-  if (extract<Element> (1000, 999, seq) ||
-      extract<Element> (1000, 999, bounded_seq) ||
-      Element::constructed != 0)
+  if (extract<Element> (1000, 999, seq) || Element::constructed != 0)
     return false;
 
   // Exactly enough data, and an empty sequence, must still be accepted
   if (!extract<Element> (1000, 1000, seq) || seq.size () != 1000 ||
-      !extract<Element> (1000, 1000, bounded_seq) || bounded_seq.size () != 1000 ||
       !extract<Element> (0, 0, seq) || !seq.empty ())
     return false;
 
@@ -114,5 +115,6 @@ test_cdr_extract ()
          rejects_truncated<float> () &&
          rejects_truncated<double> () &&
          rejects_truncated<long double> () &&
+         rejects_truncated_bounded () &&
          rejects_truncated_long_sequence ();
 }

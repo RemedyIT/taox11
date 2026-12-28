@@ -7,22 +7,22 @@
  * @copyright Copyright (c) Remedy IT Expertise BV
  */
 
-#include "tao/CDR.h"
 #include "tao/x11/anytypecode/any_unknown_type.h"
 #include "tao/x11/dynamic_any/dynanyfactory.h"
 
 #include "da_testsC.h"
 
-namespace tx = TAOX11_VERSIONED_NAMESPACE_NAME;
+#include <exception>
+#include <string>
 
 namespace
 {
-  tx::CORBA::Any
+  DynAnyTests::TestAny
   malformed_sequence_any (bool with_length)
   {
-    tx::CORBA::Any any;
-    tx::Unknown_IDL_Type::ref_type unknown =
-      std::make_shared<tx::Unknown_IDL_Type> (DynAnyTests::_tc_test_seq);
+    DynAnyTests::TestAny any;
+    Unknown_IDL_Type::ref_type unknown =
+      std::make_shared<Unknown_IDL_Type> (DynAnyTests::_tc_test_seq);
     if (with_length)
     {
       TAO_OutputCDR out;
@@ -36,29 +36,31 @@ namespace
 
   bool
   rejects_malformed_dynsequence (
-      tx::IDL::traits<tx::DynamicAny::DynAnyFactory>::ref_type dynany_factory,
-      tx::CORBA::Any const& malformed_any)
+      IDL::traits<DynamicAny::DynAnyFactory>::ref_type dynany_factory,
+      DynAnyTests::TestAny const& malformed_any)
   {
     try
     {
       dynany_factory->create_dyn_any (malformed_any);
       return false;
     }
-    catch (tx::CORBA::MARSHAL const&)
+    catch (std::exception const& ex)
     {
+      if (std::string {ex.what ()} != "MARSHAL")
+        return false;
     }
 
-    tx::IDL::traits<tx::DynamicAny::DynAny>::ref_type dynany =
+    IDL::traits<DynamicAny::DynAny>::ref_type dynany =
       dynany_factory->create_dyn_any_from_type_code (DynAnyTests::_tc_test_seq);
-    tx::IDL::traits<tx::DynamicAny::DynSequence>::ref_type dynsequence =
-      tx::IDL::traits<tx::DynamicAny::DynSequence>::narrow (dynany);
+    IDL::traits<DynamicAny::DynSequence>::ref_type dynsequence =
+      IDL::traits<DynamicAny::DynSequence>::narrow (dynany);
 
     try
     {
       dynsequence->from_any (malformed_any);
       return false;
     }
-    catch (tx::DynamicAny::DynAny::InvalidValue const&)
+    catch (DynamicAny::DynAny::InvalidValue const&)
     {
     }
 
@@ -69,7 +71,7 @@ namespace
 
 bool
 rejects_truncated_dynsequence (
-    tx::IDL::traits<tx::DynamicAny::DynAnyFactory>::ref_type dynany_factory)
+    IDL::traits<DynamicAny::DynAnyFactory>::ref_type dynany_factory)
 {
   return rejects_malformed_dynsequence (dynany_factory, malformed_sequence_any (false)) &&
          rejects_malformed_dynsequence (dynany_factory, malformed_sequence_any (true));

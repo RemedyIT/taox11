@@ -64,6 +64,9 @@ module Test
   typedef sequence<Simple2> Simple__Seq;
 
   typedef sequence<long> LongSeq;
+  typedef sequence<long, 2000> LongBoundedCdr;
+  typedef sequence<CORBA::Policy> PolicySeq;
+  typedef sequence<CORBA::TypeCode> TypeCodeSeq;
   typedef sequence<boolean> BoolSeq;
   typedef sequence<string> StringSeq;
 

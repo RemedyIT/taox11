@@ -7,10 +7,6 @@
  * @copyright Copyright (c) Remedy IT Expertise BV
  */
 
-#include "tao/CDR.h"
-#include "tao/Invocation_Adapter.h"
-#include "tao/Object_T.h"
-
 #include "tao/x11/basic_arguments.h"
 #include "tao/x11/sequence_cdr_t.h"
 
@@ -22,10 +18,10 @@
 #include "tao/x11/PolicyP.h"
 #include "tao/x11/anytypecode/typecode_impl.h"
 
+#include "testC.h"
+
 namespace
 {
-  namespace tx = TAOX11_VERSIONED_NAMESPACE_NAME;
-
   void
   write_truncated_sequence (TAO_OutputCDR& out)
   {
@@ -41,7 +37,7 @@ namespace
     write_truncated_sequence (out);
 
     TAO_InputCDR in (out);
-    std::vector<tx::IDL::traits<tx::CORBA::Policy>::ref_type> seq (1);
+    Test::PolicySeq seq (1);
     return !TAO_VERSIONED_NAMESPACE_NAME::demarshal_TAOX11_NAMESPACE_CORBA_Policy_sequence (
         in, seq, 0) && seq.size () == 1;
   }
@@ -53,7 +49,7 @@ namespace
     write_truncated_sequence (out);
 
     TAO_InputCDR in (out);
-    std::vector<tx::IDL::traits<tx::CORBA::TypeCode>::ref_type> seq (1);
+    Test::TypeCodeSeq seq (1);
     return !TAO_VERSIONED_NAMESPACE_NAME::demarshal_TAOX11_NAMESPACE_CORBA_TypeCode_sequence (
         in, seq, 0) && seq.size () == 1;
   }
