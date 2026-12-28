@@ -16,12 +16,7 @@
 #include "tao/x11/cdr_length.h"
 #include "tao/x11/base/bounded_vector_t.h"
 
-#include <type_traits>
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
-
-  // Zero-wire-size elements cannot be bounded by the remaining CDR data.
-  constexpr uint32_t taox11_max_zero_size_sequence_length { 65536 };
 
   template <typename Stream>
   inline bool
@@ -30,9 +25,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
       uint32_t length,
       size_t element_size = ACE_CDR::OCTET_SIZE)
   {
-    return element_size == 0
-      ? length <= taox11_max_zero_size_sequence_length
-      : length <= strm.length () / element_size;
+    return length <= strm.length () / element_size;
   }
 
   /// Generic sequence CDR streaming helper template
@@ -87,7 +80,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
       }
 
       // Verify the minimum CDR storage before allocating.
-      if (!taox11_sequence_cdr_has_data (_strm, length, std::is_empty_v<_Tp> ? 0 : ACE_CDR::OCTET_SIZE))
+      if (!taox11_sequence_cdr_has_data (_strm, length))
       {
         return false;
       }
@@ -122,7 +115,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
       }
 
       // Verify the minimum CDR storage before allocating.
-      if (!taox11_sequence_cdr_has_data (_strm, length, std::is_empty_v<_Tp> ? 0 : ACE_CDR::OCTET_SIZE))
+      if (!taox11_sequence_cdr_has_data (_strm, length))
       {
         return false;
       }

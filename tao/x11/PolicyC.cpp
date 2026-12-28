@@ -362,7 +362,7 @@ bool demarshal_TAOX11_NAMESPACE_CORBA_Policy_sequence (
 
   // Every element takes at least one octet on the wire, so reject a length
   // that exceeds the remaining data before allocating anything
-  if (length > _strm.length ())
+  if (!taox11_sequence_cdr_has_data (_strm, length))
   {
     return false;
   }
