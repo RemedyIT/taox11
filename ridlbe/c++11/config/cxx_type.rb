@@ -80,6 +80,10 @@ module IDL
         out << '"'
       end
 
+      def self.char(code)
+        "'#{escape_code(code, "'")}'"
+      end
+
       # wide character literal from the value RIDL produces for wide character literals
       def self.wchar(v)
         return "L'#{escape_code(v.to_i, "'")}'" if v.is_a?(::Integer)
@@ -474,22 +478,12 @@ module IDL
     end
 
     class Char
-      PRINTABLES = 0x20...0x7f.freeze
-      SPECIALS = ['\\', '\''].freeze
       def cxx_arg_type(_scope = nil)
         'ACE_InputCDR::to_char'
       end
 
       def value_to_s(v, _scope = nil)
-        if PRINTABLES.include?(v)
-          if SPECIALS.include?(c = v.chr)
-            "'\\#{c}'"
-          else
-            "'#{c}'"
-          end
-        else
-          "'#{'\x' + v.chr.unpack('H2').first}'"
-        end
+        IDL::Cxx11::Literal.char(v)
       end
 
       def cdr_to_helper_type
