@@ -280,6 +280,19 @@ module IDL
         @node = nil
       end
 
+      # RIDL stores annotation identifiers as symbols. The enum formatter expects an ordinal.
+      def default_annotation_value(idl_type, value)
+        rt = idl_type.resolved_type
+        if rt.is_a?(IDL::Type::Enum)
+          ordinal = rt.node.enumerators.index { |e| e.name.to_s == value.to_s }
+          return ordinal ? rt.value_to_s(ordinal) : value.to_s
+        end
+        return value.to_s if value.is_a?(::Symbol)
+
+        value = value.to_f if rt.is_a?(IDL::Type::Float) && value.is_a?(::Integer)
+        rt.value_to_s(value)
+      end
+
       def is_pod?
         self._idltype.is_pod?
       end

@@ -144,5 +144,71 @@ int main (int /*argc*/, char* /*argv*/[])
     }
   }
 
+  DefaultValues default_values;
+  if (default_values.string_value () != "direct \"string\"")
+  {
+    TAOX11_TEST_ERROR << "default_values.string_value() has an unexpected value" << std::endl;
+    ++retval;
+  }
+  if (default_values.escaped_string_value () != "\001A")
+  {
+    TAOX11_TEST_ERROR << "default_values.escaped_string_value() has an unexpected value" << std::endl;
+    ++retval;
+  }
+  if (default_values.typedef_string_value () != "typedef string")
+  {
+    TAOX11_TEST_ERROR << "default_values.typedef_string_value() has an unexpected value" << std::endl;
+    ++retval;
+  }
+  if (default_values.wstring_value () != L"direct wstring")
+  {
+    TAOX11_TEST_ERROR << "default_values.wstring_value() has an unexpected value" << std::endl;
+    ++retval;
+  }
+  if (default_values.escaped_wstring_value () != L"ABC")
+  {
+    TAOX11_TEST_ERROR << "default_values.escaped_wstring_value() has an unexpected value" << std::endl;
+    ++retval;
+  }
+  if (default_values.typedef_wstring_value () != L"typedef wstring")
+  {
+    TAOX11_TEST_ERROR << "default_values.typedef_wstring_value() has an unexpected value" << std::endl;
+    ++retval;
+  }
+  if (default_values.char_value () != 'd' || default_values.typedef_char_value () != 't')
+  {
+    TAOX11_TEST_ERROR << "default_values char values have an unexpected value" << std::endl;
+    ++retval;
+  }
+  if (default_values.wchar_value () != L'd' || default_values.typedef_wchar_value () != L't')
+  {
+    TAOX11_TEST_ERROR << "default_values wchar values have an unexpected value" << std::endl;
+    ++retval;
+  }
+  if (default_values.color_value () != Color::RED ||
+      default_values.keyword_value () != Color::_cxx_class ||
+      default_values.typedef_color_value () != Color::GREEN)
+  {
+    TAOX11_TEST_ERROR << "default_values color values have an unexpected value" << std::endl;
+    ++retval;
+  }
+  if (!default_values.boolean_value () || default_values.octet_value () != 42)
+  {
+    TAOX11_TEST_ERROR << "default_values boolean or octet value is unexpected" << std::endl;
+    ++retval;
+  }
+  if (default_values.long_value () != -42 || default_values.ulong_value () != 42 ||
+      default_values.longlong_value () != -42 || default_values.ulonglong_value () != 42)
+  {
+    TAOX11_TEST_ERROR << "default_values integral values have an unexpected value" << std::endl;
+    ++retval;
+  }
+  if (default_values.float_value () != 1.25F || default_values.double_value () != 2.5 ||
+      default_values.longdouble_value () != 3.75L)
+  {
+    TAOX11_TEST_ERROR << "default_values floating-point values have an unexpected value" << std::endl;
+    ++retval;
+  }
+
   return retval;
 }

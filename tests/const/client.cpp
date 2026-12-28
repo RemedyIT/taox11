@@ -13,8 +13,13 @@
 
 #include <type_traits>
 
+static_assert (Test::_cxx_template == Test::Keyword::_cxx_class, "Unexpected keyword constant");
+
 const char test_ch('a');
+const char test_ch_quote('\'');
 const wchar_t test_wch_val = L'X';
+const wchar_t test_wch_quote = L'\'';
+const wchar_t test_wch_oct = L'A';
 const uint8_t test_oct_val = 123;
 const short test_sh_val = -1023;
 const unsigned short test_ush_val = 1023;
@@ -27,7 +32,12 @@ const double test_d_val = 454.23;
 const long double test_ld_val = 678.91L;
 const bool test_b_val = true;
 const std::string test_s_val = "text";
+const std::string test_s_escape = "\001A";
+const std::string test_s_quote = "\\\"";
+const std::string test_s_latin1 = "caf\u00E9";
 const std::wstring test_ws_val = L"widestring\n \xbf \ufe0e";
+const std::wstring test_ws_oct = L"A1";
+const std::wstring test_ws_hex = L"ABC";
 using TCounter = long;
 using TName = std::string;
 const TCounter test_count = 99;
@@ -60,10 +70,20 @@ int main(int, char*[])
           << "> but it is <" << Test::ch_val << ">" << std::endl;
       ++result;
     }
+    if (Test::ch_val_2 != test_ch_quote)
+    {
+      TAOX11_TEST_ERROR << "ERROR: Test::ch_val_2 has an unexpected value" << std::endl;
+      ++result;
+    }
     if (Test::wch_val != test_wch_val)
     {
       TAOX11_TEST_ERROR << "ERROR: Test::wch_val not equal to <" << test_wch_val
           << "> but it is <" << Test::wch_val << ">" << std::endl;
+      ++result;
+    }
+    if (Test::wch_val_2 != test_wch_quote || Test::wch_val_3 != test_wch_oct)
+    {
+      TAOX11_TEST_ERROR << "ERROR: Test wchar constants have an unexpected value" << std::endl;
       ++result;
     }
     if (Test::oct_val != test_oct_val)
@@ -138,10 +158,21 @@ int main(int, char*[])
           << "> but it is <" << Test::s_val << ">" << std::endl;
       ++result;
     }
+    if (Test::s_escape != test_s_escape || Test::s_quote != test_s_quote ||
+        Test::s_latin1 != test_s_latin1)
+    {
+      TAOX11_TEST_ERROR << "ERROR: Test string constants have an unexpected value" << std::endl;
+      ++result;
+    }
     if (Test::ws_val != test_ws_val)
     {
       TAOX11_TEST_ERROR << "ERROR: Test::ws_val not equal to <" << test_ws_val
           << "> but it is <" << Test::ws_val << ">" << std::endl;
+      ++result;
+    }
+    if (Test::ws_oct != test_ws_oct || Test::ws_hex != test_ws_hex)
+    {
+      TAOX11_TEST_ERROR << "ERROR: Test wstring constants have an unexpected value" << std::endl;
       ++result;
     }
     if (Test::count != test_count)

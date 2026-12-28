@@ -38,7 +38,8 @@ union TestUnion_Octet switch(short) {
 enum Color {
   GREEN,
   @default_literal RED,
-  BLUE
+  BLUE,
+  class
 };
 
 typedef Color ColorArray[5];
@@ -49,6 +50,59 @@ enum ColorNoDefaultLiteral {
   YELLOW
 };
 typedef ColorNoDefaultLiteral ColorNoDefaultLiteralArray[5];
+
+@default("typedef string") typedef string DefaultString;
+@default("typedef wstring") typedef wstring DefaultWString;
+@default('t') typedef char DefaultChar;
+@default('t') typedef wchar DefaultWChar;
+@default(GREEN) typedef Color DefaultColor;
+
+struct DefaultValues {
+  @default("direct \"string\"") string string_value;
+  @default("\x01A") string escaped_string_value;
+  DefaultString typedef_string_value;
+  @default("direct wstring") wstring wstring_value;
+  @default("\x41BC") wstring escaped_wstring_value;
+  DefaultWString typedef_wstring_value;
+  @default('d') char char_value;
+  DefaultChar typedef_char_value;
+  @default('d') wchar wchar_value;
+  DefaultWChar typedef_wchar_value;
+  @default(RED) Color color_value;
+  @default(class) Color keyword_value;
+  DefaultColor typedef_color_value;
+  @default(true) boolean boolean_value;
+  @default(42) octet octet_value;
+  @default(-42) long long_value;
+  @default(42) unsigned long ulong_value;
+  @default(-42) long long longlong_value;
+  @default(42) unsigned long long ulonglong_value;
+  @default(1.25) float float_value;
+  @default(2.5) double double_value;
+  @default(3.75) long double longdouble_value;
+};
+
+interface DefaultAttributes {
+  @default("direct attribute string") attribute string string_value;
+  attribute DefaultString typedef_string_value;
+  @default("direct attribute wstring") attribute wstring wstring_value;
+  attribute DefaultWString typedef_wstring_value;
+  @default('a') attribute char char_value;
+  attribute DefaultChar typedef_char_value;
+  @default('a') attribute wchar wchar_value;
+  attribute DefaultWChar typedef_wchar_value;
+  @default(RED) attribute Color color_value;
+  attribute DefaultColor typedef_color_value;
+  @default(true) attribute boolean boolean_value;
+  @default(42) attribute octet octet_value;
+  @default(-42) attribute long long_value;
+  @default(42) attribute unsigned long ulong_value;
+  @default(-42) attribute long long longlong_value;
+  @default(42) attribute unsigned long long ulonglong_value;
+  @default(1.25) attribute float float_value;
+  @default(2.5) attribute double double_value;
+  @default(3.75) attribute long double longdouble_value;
+};
 
 struct Shape {
     Color color_red;

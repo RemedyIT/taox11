@@ -13,10 +13,15 @@ const pi_type pi_double = 3.142857;
 
 module Test
 {
+  enum Keyword { ordinary, class };
+  const Keyword template = class;
   const char ch_val = 'a';
   const char ch_val_1 = '\\';
+  const char ch_val_2 = '\'';
   const wchar wch_val = L'X';
   const wchar wch_val_1 = L'\\';
+  const wchar wch_val_2 = L'\'';
+  const wchar wch_val_3 = L'\101';
   const octet oct_val = 123;
   const short sh_val = -1023;
   const unsigned short ush_val = 1023;
@@ -29,7 +34,12 @@ module Test
   const long double ld_val = 678.91;
   const boolean b_val = TRUE;
   const string s_val = "text";
+  const string s_escape = "\x01A";
+  const string s_quote = "\\\"";
+  const string s_latin1 = "caf\351";
   const wstring ws_val = L"widestring\n \xbf \ufe0e";
+  const wstring ws_oct = L"\1011";
+  const wstring ws_hex = L"\x41BC";
   typedef long TCounter;
   typedef string<30> TName;
   const TCounter count = 99;
