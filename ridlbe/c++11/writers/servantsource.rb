@@ -217,7 +217,7 @@ module IDL
         when IDL::Type::Integer,
              IDL::Type::Double,
              IDL::Type::LongDouble,
-             IDL::Type::Float,
+             IDL::Type::Float
           add_include('tao/x11/portable_server/basic_sarguments.h')
           add_include('tao/x11/basic_arguments.h')
         when IDL::Type::Enum,
