@@ -191,6 +191,23 @@ int main (int /*argc*/, char* /*argv*/[])
     TAOX11_TEST_ERROR << "default_values color values have an unexpected value" << std::endl;
     ++retval;
   }
+  if (!default_values.boolean_value () || default_values.octet_value () != 42)
+  {
+    TAOX11_TEST_ERROR << "default_values boolean or octet value is unexpected" << std::endl;
+    ++retval;
+  }
+  if (default_values.long_value () != -42 || default_values.ulong_value () != 42 ||
+      default_values.longlong_value () != -42 || default_values.ulonglong_value () != 42)
+  {
+    TAOX11_TEST_ERROR << "default_values integral values have an unexpected value" << std::endl;
+    ++retval;
+  }
+  if (default_values.float_value () != 1.25F || default_values.double_value () != 2.5 ||
+      default_values.longdouble_value () != 3.75L)
+  {
+    TAOX11_TEST_ERROR << "default_values floating-point values have an unexpected value" << std::endl;
+    ++retval;
+  }
 
   return retval;
 }

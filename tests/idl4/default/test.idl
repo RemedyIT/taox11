@@ -69,6 +69,15 @@ struct DefaultValues {
   DefaultWChar typedef_wchar_value;
   @default(RED) Color color_value;
   DefaultColor typedef_color_value;
+  @default(true) boolean boolean_value;
+  @default(42) octet octet_value;
+  @default(-42) long long_value;
+  @default(42) unsigned long ulong_value;
+  @default(-42) long long longlong_value;
+  @default(42) unsigned long long ulonglong_value;
+  @default(1.25) float float_value;
+  @default(2.5) double double_value;
+  @default(3.75) long double longdouble_value;
 };
 
 interface DefaultAttributes {
@@ -82,6 +91,15 @@ interface DefaultAttributes {
   attribute DefaultWChar typedef_wchar_value;
   @default(RED) attribute Color color_value;
   attribute DefaultColor typedef_color_value;
+  @default(true) attribute boolean boolean_value;
+  @default(42) attribute octet octet_value;
+  @default(-42) attribute long long_value;
+  @default(42) attribute unsigned long ulong_value;
+  @default(-42) attribute long long longlong_value;
+  @default(42) attribute unsigned long long ulonglong_value;
+  @default(1.25) attribute float float_value;
+  @default(2.5) attribute double double_value;
+  @default(3.75) attribute long double longdouble_value;
 };
 
 struct Shape {
