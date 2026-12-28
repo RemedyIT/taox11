@@ -26,6 +26,36 @@ namespace
     return strm.read_octet (el.value);
   }
 
+  struct FixedWidthStream
+  {
+    bool operator>> (uint32_t& value)
+    {
+      value = 3;
+      return true;
+    }
+
+    size_t length () const
+    {
+      return 8;
+    }
+
+    bool read_long_array (int32_t*, uint32_t)
+    {
+      this->read_array_called = true;
+      return false;
+    }
+
+    bool read_array_called {};
+  };
+
+  bool rejects_truncated_long_sequence ()
+  {
+    FixedWidthStream strm;
+    std::vector<int32_t> seq;
+    return !TAO_VERSIONED_NAMESPACE_NAME::taox11_sequence_cdr<int32_t>::extract (strm, seq) &&
+           !strm.read_array_called;
+  }
+
   /// Extract a sequence from a stream with @a length as sequence length
   /// followed by @a octets octets of data
   template <typename T, typename SEQ>
@@ -83,5 +113,6 @@ test_cdr_extract ()
          rejects_truncated<uint64_t> () &&
          rejects_truncated<float> () &&
          rejects_truncated<double> () &&
-         rejects_truncated<long double> ();
+         rejects_truncated<long double> () &&
+         rejects_truncated_long_sequence ();
 }

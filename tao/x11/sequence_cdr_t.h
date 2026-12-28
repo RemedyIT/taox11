@@ -18,6 +18,16 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
+  template <typename _Stream>
+  inline bool
+  taox11_sequence_cdr_has_data (
+      _Stream& _strm,
+      uint32_t length,
+      size_t element_size = ACE_CDR::OCTET_SIZE)
+  {
+    return length <= _strm.length () / element_size;
+  }
+
   /// Generic sequence CDR streaming helper template
   template <typename _Tp>
   struct taox11_sequence_cdr
@@ -69,9 +79,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         return false;
       }
 
-      // Every element takes at least one octet on the wire, so reject a length
-      // that exceeds the remaining data before allocating anything
-      if (length > _strm.length ())
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length))
       {
         return false;
       }
@@ -105,9 +114,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         throw TAO_CORBA::BAD_PARAM ();
       }
 
-      // Every element takes at least one octet on the wire, so reject a length
-      // that exceeds the remaining data before allocating anything
-      if (length > _strm.length ())
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length))
       {
         return false;
       }
@@ -169,9 +177,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         return false;
       }
 
-      // Every element takes at least one octet on the wire, so reject a length
-      // that exceeds the remaining data before allocating anything
-      if (length > _strm.length ())
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length))
       {
         return false;
       }
@@ -199,9 +206,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         throw TAO_CORBA::BAD_PARAM ();
       }
 
-      // Every element takes at least one octet on the wire, so reject a length
-      // that exceeds the remaining data before allocating anything
-      if (length > _strm.length ())
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length))
       {
         return false;
       }
@@ -264,9 +270,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         return false;
       }
 
-      // Every element takes at least one octet on the wire, so reject a length
-      // that exceeds the remaining data before allocating anything
-      if (length > _strm.length ())
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length))
       {
         return false;
       }
@@ -302,9 +307,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         throw TAO_CORBA::BAD_PARAM ();
       }
 
-      // Every element takes at least one octet on the wire, so reject a length
-      // that exceeds the remaining data before allocating anything
-      if (length > _strm.length ())
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length))
       {
         return false;
       }
@@ -368,9 +372,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         return false;
       }
 
-      // Every element takes at least one octet on the wire, so reject a length
-      // that exceeds the remaining data before allocating anything
-      if (length > _strm.length ())
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length))
       {
         return false;
       }
@@ -398,9 +401,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         throw TAO_CORBA::BAD_PARAM ();
       }
 
-      // Every element takes at least one octet on the wire, so reject a length
-      // that exceeds the remaining data before allocating anything
-      if (length > _strm.length ())
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length))
       {
         return false;
       }
@@ -456,9 +458,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         return false;
       }
 
-      // Every element takes at least one octet on the wire, so reject a length
-      // that exceeds the remaining data before allocating anything
-      if (length > _strm.length ())
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length))
       {
         return false;
       }
@@ -486,9 +487,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         throw TAO_CORBA::BAD_PARAM ();
       }
 
-      // Every element takes at least one octet on the wire, so reject a length
-      // that exceeds the remaining data before allocating anything
-      if (length > _strm.length ())
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length))
       {
         return false;
       }
@@ -544,9 +544,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         return false;
       }
 
-      // Every element takes at least one octet on the wire, so reject a length
-      // that exceeds the remaining data before allocating anything
-      if (length > _strm.length ())
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length))
       {
         return false;
       }
@@ -574,9 +573,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         throw TAO_CORBA::BAD_PARAM ();
       }
 
-      // Every element takes at least one octet on the wire, so reject a length
-      // that exceeds the remaining data before allocating anything
-      if (length > _strm.length ())
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length))
       {
         return false;
       }
@@ -632,9 +630,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         return false;
       }
 
-      // Every element takes at least one octet on the wire, so reject a length
-      // that exceeds the remaining data before allocating anything
-      if (length > _strm.length ())
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length, ACE_CDR::SHORT_SIZE))
       {
         return false;
       }
@@ -662,9 +659,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         throw TAO_CORBA::BAD_PARAM ();
       }
 
-      // Every element takes at least one octet on the wire, so reject a length
-      // that exceeds the remaining data before allocating anything
-      if (length > _strm.length ())
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length, ACE_CDR::SHORT_SIZE))
       {
         return false;
       }
@@ -720,9 +716,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         return false;
       }
 
-      // Every element takes at least one octet on the wire, so reject a length
-      // that exceeds the remaining data before allocating anything
-      if (length > _strm.length ())
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length, ACE_CDR::SHORT_SIZE))
       {
         return false;
       }
@@ -750,9 +745,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         throw TAO_CORBA::BAD_PARAM ();
       }
 
-      // Every element takes at least one octet on the wire, so reject a length
-      // that exceeds the remaining data before allocating anything
-      if (length > _strm.length ())
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length, ACE_CDR::SHORT_SIZE))
       {
         return false;
       }
@@ -808,9 +802,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         return false;
       }
 
-      // Every element takes at least one octet on the wire, so reject a length
-      // that exceeds the remaining data before allocating anything
-      if (length > _strm.length ())
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length, ACE_CDR::LONG_SIZE))
       {
         return false;
       }
@@ -838,9 +831,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         throw TAO_CORBA::BAD_PARAM ();
       }
 
-      // Every element takes at least one octet on the wire, so reject a length
-      // that exceeds the remaining data before allocating anything
-      if (length > _strm.length ())
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length, ACE_CDR::LONG_SIZE))
       {
         return false;
       }
@@ -896,9 +888,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         return false;
       }
 
-      // Every element takes at least one octet on the wire, so reject a length
-      // that exceeds the remaining data before allocating anything
-      if (length > _strm.length ())
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length, ACE_CDR::LONG_SIZE))
       {
         return false;
       }
@@ -926,9 +917,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         throw TAO_CORBA::BAD_PARAM ();
       }
 
-      // Every element takes at least one octet on the wire, so reject a length
-      // that exceeds the remaining data before allocating anything
-      if (length > _strm.length ())
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length, ACE_CDR::LONG_SIZE))
       {
         return false;
       }
@@ -984,9 +974,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         return false;
       }
 
-      // Every element takes at least one octet on the wire, so reject a length
-      // that exceeds the remaining data before allocating anything
-      if (length > _strm.length ())
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length, ACE_CDR::LONGLONG_SIZE))
       {
         return false;
       }
@@ -1014,9 +1003,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         throw TAO_CORBA::BAD_PARAM ();
       }
 
-      // Every element takes at least one octet on the wire, so reject a length
-      // that exceeds the remaining data before allocating anything
-      if (length > _strm.length ())
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length, ACE_CDR::LONGLONG_SIZE))
       {
         return false;
       }
@@ -1072,9 +1060,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         return false;
       }
 
-      // Every element takes at least one octet on the wire, so reject a length
-      // that exceeds the remaining data before allocating anything
-      if (length > _strm.length ())
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length, ACE_CDR::LONGLONG_SIZE))
       {
         return false;
       }
@@ -1102,9 +1089,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         throw TAO_CORBA::BAD_PARAM ();
       }
 
-      // Every element takes at least one octet on the wire, so reject a length
-      // that exceeds the remaining data before allocating anything
-      if (length > _strm.length ())
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length, ACE_CDR::LONGLONG_SIZE))
       {
         return false;
       }
@@ -1160,9 +1146,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         return false;
       }
 
-      // Every element takes at least one octet on the wire, so reject a length
-      // that exceeds the remaining data before allocating anything
-      if (length > _strm.length ())
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length, ACE_CDR::LONG_SIZE))
       {
         return false;
       }
@@ -1190,9 +1175,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         throw TAO_CORBA::BAD_PARAM ();
       }
 
-      // Every element takes at least one octet on the wire, so reject a length
-      // that exceeds the remaining data before allocating anything
-      if (length > _strm.length ())
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length, ACE_CDR::LONG_SIZE))
       {
         return false;
       }
@@ -1248,9 +1232,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         return false;
       }
 
-      // Every element takes at least one octet on the wire, so reject a length
-      // that exceeds the remaining data before allocating anything
-      if (length > _strm.length ())
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length, ACE_CDR::LONGLONG_SIZE))
       {
         return false;
       }
@@ -1278,9 +1261,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         throw TAO_CORBA::BAD_PARAM ();
       }
 
-      // Every element takes at least one octet on the wire, so reject a length
-      // that exceeds the remaining data before allocating anything
-      if (length > _strm.length ())
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length, ACE_CDR::LONGLONG_SIZE))
       {
         return false;
       }
@@ -1348,9 +1330,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         return false;
       }
 
-      // Every element takes at least one octet on the wire, so reject a length
-      // that exceeds the remaining data before allocating anything
-      if (length > _strm.length ())
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length, ACE_CDR::LONGDOUBLE_SIZE))
       {
         return false;
       }
@@ -1390,9 +1371,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         throw TAO_CORBA::BAD_PARAM ();
       }
 
-      // Every element takes at least one octet on the wire, so reject a length
-      // that exceeds the remaining data before allocating anything
-      if (length > _strm.length ())
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length, ACE_CDR::LONGDOUBLE_SIZE))
       {
         return false;
       }
