@@ -282,8 +282,7 @@ module IDL
 
       # Render the value of a @default annotation as a C++ initializer expression
       # for the given IDL type. String, character and enumerator values need type
-      # specific formatting (quotes, escapes, enum scope); other values (numbers,
-      # booleans) are used as given.
+      # specific formatting (quotes, escapes, enum scope).
       def default_annotation_value(idl_type, value)
         rt = idl_type.resolved_type
         case rt
@@ -296,6 +295,10 @@ module IDL
         when IDL::Type::Enum
           ix = rt.node.enumerators.index { |e| e.name.to_s == value.to_s }
           ix ? rt.value_to_s(ix) : value.to_s
+        when IDL::Type::Float
+          value.is_a?(::Numeric) ? rt.value_to_s(value.to_f) : value.to_s
+        when IDL::Type::Integer
+          value.is_a?(::Integer) ? rt.value_to_s(value) : value.to_s
         else
           value.to_s
         end
