@@ -505,14 +505,11 @@ namespace TAOX11_NAMESPACE
         // length.
         cdr.read_ulong (arg_length);
 
-        // If the array grows, we must do it now.
-        if (arg_length > this->component_count_)
-        {
-          this->da_members_.resize (arg_length);
-        }
-
         IDL::traits<TAOX11_NAMESPACE::CORBA::TypeCode>::ref_type field_tc =
           this->get_element_type ();
+
+        std::vector<IDL::traits<DynamicAny::DynAny>::ref_type> new_members;
+        new_members.reserve (arg_length);
 
         for (uint32_t i = 0; i < arg_length; ++i)
         {
@@ -532,34 +529,23 @@ namespace TAOX11_NAMESPACE
             throw CORBA::NO_MEMORY ();
           }
 
-          if (i < this->component_count_)
-          {
-            this->da_members_[i]->destroy ();
-          }
-
-          this->da_members_[i] =
+          new_members.push_back (
             MakeDynAnyUtils::make_dyn_any_t<const CORBA::Any&> (
               field_any.type (),
               field_any,
-              this->allow_truncation_ );
+              this->allow_truncation_ ));
 
           // Move to the next field in the CDR stream.
           (void) TAO_Marshal_Object::perform_skip (TC_helper::get_tao_tc (field_tc), &cdr);
         }
 
-        // Destroy any dangling members.
-        for (uint32_t j = arg_length; j < this->component_count_; ++j)
+        this->da_members_.swap (new_members);
+
+        for (IDL::traits<DynamicAny::DynAny>::ref_type const& member : new_members)
         {
-          this->da_members_[j]->destroy ();
+          member->destroy ();
         }
 
-        // If the array shrinks, we must wait until now to do it.
-        if (arg_length < this->component_count_)
-        {
-          this->da_members_.resize (arg_length);
-        }
-
-        // Now we can update component_count_.
         this->component_count_ = arg_length;
 
         this->current_position_ = arg_length ? 0 : -1;
