@@ -87,8 +87,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
       }
 
       // Verify the minimum CDR storage before allocating.
-      if (!taox11_sequence_cdr_has_data (
-            _strm, length, std::is_empty_v<_Tp> ? 0 : ACE_CDR::OCTET_SIZE))
+      if (!taox11_sequence_cdr_has_data (_strm, length, std::is_empty_v<_Tp> ? 0 : ACE_CDR::OCTET_SIZE))
       {
         return false;
       }
@@ -123,8 +122,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
       }
 
       // Verify the minimum CDR storage before allocating.
-      if (!taox11_sequence_cdr_has_data (
-            _strm, length, std::is_empty_v<_Tp> ? 0 : ACE_CDR::OCTET_SIZE))
+      if (!taox11_sequence_cdr_has_data (_strm, length, std::is_empty_v<_Tp> ? 0 : ACE_CDR::OCTET_SIZE))
       {
         return false;
       }
