@@ -332,6 +332,9 @@ module IDL
       #   in options - initialized option hash
       #
       becfg.on_process_input do |parser, options|
+        # Validate unsupported sequence element types before creating output files.
+        parser.visit_nodes(IDL::Cxx11::SequenceValidationWriter.new(STDOUT, options))
+
         # setup output filenames
         IDL::Cxx11.setup_output(options)
 
