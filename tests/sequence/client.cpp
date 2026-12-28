@@ -17,6 +17,8 @@
 #include "test_bounded_sequences.h"
 
 bool test_cdr_length ();
+bool test_cdr_extract ();
+bool test_ref_sequence_cdr ();
 
 bool run_cross_tao_test = false;
 
@@ -139,6 +141,12 @@ int main (int argc, char* argv[])
           if (!test_cdr_length ())
             {
               TAOX11_TEST_ERROR << "test_cdr_length - ERROR : internal CDR length test failed."
+                << std::endl;
+              ++error_count;
+            }
+          if (!test_cdr_extract () || !test_ref_sequence_cdr ())
+            {
+              TAOX11_TEST_ERROR << "truncated sequence extraction test failed."
                 << std::endl;
               ++error_count;
             }

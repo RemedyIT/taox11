@@ -1,0 +1,12 @@
+/**
+ * @file    sequence_empty_struct.idl
+ * @author  Johnny Willemsen
+ *
+ * @copyright Copyright (c) Remedy IT Expertise BV
+ */
+
+struct EmptyStruct
+{
+};
+
+typedef sequence<EmptyStruct> EmptyStructSeq;

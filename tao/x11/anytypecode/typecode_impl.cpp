@@ -18,6 +18,7 @@
 #include "tao/x11/base/stddef.h"
 #include "tao/x11/anytypecode/taox11_anytypecode_export.h"
 #include "tao/x11/object_traits_t.h"
+#include "tao/x11/sequence_cdr_t.h"
 #include "tao/x11/anytypecode/any_util.h"
 #include "tao/x11/anytypecode/typecode_impl.h"
 #include "tao/x11/exception_macros.h"
@@ -92,6 +93,13 @@ demarshal_TAOX11_NAMESPACE_CORBA_TypeCode_sequence (
 
   if (_bound > 0 && length > _bound)
     return false;
+
+  // Every element takes at least one octet on the wire, so reject a length
+  // that exceeds the remaining data before allocating anything
+  if (!taox11_sequence_cdr_has_data (_strm, length))
+  {
+    return false;
+  }
 
   _seq.resize (length);
 

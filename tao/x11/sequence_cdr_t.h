@@ -18,6 +18,16 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
+  template <typename Stream>
+  inline bool
+  taox11_sequence_cdr_has_data (
+      Stream& strm,
+      uint32_t length,
+      size_t element_size = ACE_CDR::OCTET_SIZE)
+  {
+    return length <= strm.length () / element_size;
+  }
+
   /// Generic sequence CDR streaming helper template
   template <typename _Tp>
   struct taox11_sequence_cdr
@@ -69,6 +79,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         return false;
       }
 
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length))
+      {
+        return false;
+      }
+
       std::vector<_Tp> _new_seq (length);
       for (_Tp& _el : _new_seq)
       {
@@ -96,6 +112,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
       if (_Bound && length > _Bound)
       {
         throw TAO_CORBA::BAD_PARAM ();
+      }
+
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length))
+      {
+        return false;
       }
 
       std::vector<_Tp> _new_seq (length);
@@ -155,6 +177,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         return false;
       }
 
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length))
+      {
+        return false;
+      }
+
       std::vector<char> _new_seq (length);
       if (!_strm.read_char_array (_new_seq.data (), length))
         return false;
@@ -176,6 +204,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
       if (_Bound && length > _Bound)
       {
         throw TAO_CORBA::BAD_PARAM ();
+      }
+
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length))
+      {
+        return false;
       }
 
       std::vector<char> _new_seq (length);
@@ -236,6 +270,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         return false;
       }
 
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length))
+      {
+        return false;
+      }
+
       std::vector<bool> _new_seq (length);
       for ( std::vector <bool>::size_type i = 0; i < length; ++i)
       {
@@ -265,6 +305,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
       if (_Bound && length > _Bound)
       {
         throw TAO_CORBA::BAD_PARAM ();
+      }
+
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length))
+      {
+        return false;
       }
 
       std::vector<bool> _new_seq (length);
@@ -326,6 +372,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         return false;
       }
 
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length))
+      {
+        return false;
+      }
+
       std::vector<uint8_t> _new_seq (length);
       if (!_strm.read_octet_array (_new_seq.data (), length))
         return false;
@@ -347,6 +399,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
       if (_Bound && length > _Bound)
       {
         throw TAO_CORBA::BAD_PARAM ();
+      }
+
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length))
+      {
+        return false;
       }
 
       std::vector<uint8_t> _new_seq (length);
@@ -400,6 +458,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         return false;
       }
 
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length))
+      {
+        return false;
+      }
+
       std::vector<wchar_t> _new_seq (length);
       if (!_strm.read_wchar_array (_new_seq.data (), length))
         return false;
@@ -421,6 +485,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
       if (_Bound && length > _Bound)
       {
         throw TAO_CORBA::BAD_PARAM ();
+      }
+
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length))
+      {
+        return false;
       }
 
       std::vector<wchar_t> _new_seq (length);
@@ -474,6 +544,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         return false;
       }
 
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length))
+      {
+        return false;
+      }
+
       std::vector<int8_t> _new_seq (length);
       if (!_strm.read_int8_array (_new_seq.data (), length))
         return false;
@@ -495,6 +571,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
       if (_Bound && length > _Bound)
       {
         throw TAO_CORBA::BAD_PARAM ();
+      }
+
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length))
+      {
+        return false;
       }
 
       std::vector<int8_t> _new_seq (length);
@@ -548,6 +630,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         return false;
       }
 
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length, ACE_CDR::SHORT_SIZE))
+      {
+        return false;
+      }
+
       std::vector<int16_t> _new_seq (length);
       if (!_strm.read_short_array (_new_seq.data (), length))
         return false;
@@ -569,6 +657,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
       if (_Bound && length > _Bound)
       {
         throw TAO_CORBA::BAD_PARAM ();
+      }
+
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length, ACE_CDR::SHORT_SIZE))
+      {
+        return false;
       }
 
       std::vector<int16_t> _new_seq (length);
@@ -622,6 +716,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         return false;
       }
 
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length, ACE_CDR::SHORT_SIZE))
+      {
+        return false;
+      }
+
       std::vector<uint16_t> _new_seq (length);
       if (!_strm.read_ushort_array (_new_seq.data (), length))
         return false;
@@ -643,6 +743,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
       if (_Bound && length > _Bound)
       {
         throw TAO_CORBA::BAD_PARAM ();
+      }
+
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length, ACE_CDR::SHORT_SIZE))
+      {
+        return false;
       }
 
       std::vector<uint16_t> _new_seq (length);
@@ -696,6 +802,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         return false;
       }
 
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length, ACE_CDR::LONG_SIZE))
+      {
+        return false;
+      }
+
       std::vector<int32_t> _new_seq (length);
       if (!_strm.read_long_array (_new_seq.data (), length))
         return false;
@@ -717,6 +829,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
       if (_Bound && length > _Bound)
       {
         throw TAO_CORBA::BAD_PARAM ();
+      }
+
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length, ACE_CDR::LONG_SIZE))
+      {
+        return false;
       }
 
       std::vector<int32_t> _new_seq (length);
@@ -770,6 +888,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         return false;
       }
 
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length, ACE_CDR::LONG_SIZE))
+      {
+        return false;
+      }
+
       std::vector<uint32_t> _new_seq (length);
       if (!_strm.read_ulong_array (_new_seq.data (), length))
         return false;
@@ -791,6 +915,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
       if (_Bound && length > _Bound)
       {
         throw TAO_CORBA::BAD_PARAM ();
+      }
+
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length, ACE_CDR::LONG_SIZE))
+      {
+        return false;
       }
 
       std::vector<uint32_t> _new_seq (length);
@@ -844,6 +974,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         return false;
       }
 
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length, ACE_CDR::LONGLONG_SIZE))
+      {
+        return false;
+      }
+
       std::vector<int64_t> _new_seq (length);
       if (!_strm.read_longlong_array (_new_seq.data (), length))
         return false;
@@ -865,6 +1001,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
       if (_Bound && length > _Bound)
       {
         throw TAO_CORBA::BAD_PARAM ();
+      }
+
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length, ACE_CDR::LONGLONG_SIZE))
+      {
+        return false;
       }
 
       std::vector<int64_t> _new_seq (length);
@@ -918,6 +1060,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         return false;
       }
 
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length, ACE_CDR::LONGLONG_SIZE))
+      {
+        return false;
+      }
+
       std::vector<uint64_t> _new_seq (length);
       if (!_strm.read_ulonglong_array (_new_seq.data (), length))
         return false;
@@ -939,6 +1087,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
       if (_Bound && length > _Bound)
       {
         throw TAO_CORBA::BAD_PARAM ();
+      }
+
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length, ACE_CDR::LONGLONG_SIZE))
+      {
+        return false;
       }
 
       std::vector<uint64_t> _new_seq (length);
@@ -992,6 +1146,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         return false;
       }
 
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length, ACE_CDR::LONG_SIZE))
+      {
+        return false;
+      }
+
       std::vector<float> _new_seq (length);
       if (!_strm.read_float_array (_new_seq.data (), length))
         return false;
@@ -1013,6 +1173,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
       if (_Bound && length > _Bound)
       {
         throw TAO_CORBA::BAD_PARAM ();
+      }
+
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length, ACE_CDR::LONG_SIZE))
+      {
+        return false;
       }
 
       std::vector<float> _new_seq (length);
@@ -1066,6 +1232,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         return false;
       }
 
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length, ACE_CDR::LONGLONG_SIZE))
+      {
+        return false;
+      }
+
       std::vector<double> _new_seq (length);
       if (!_strm.read_double_array (_new_seq.data (), length))
         return false;
@@ -1087,6 +1259,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
       if (_Bound && length > _Bound)
       {
         throw TAO_CORBA::BAD_PARAM ();
+      }
+
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length, ACE_CDR::LONGLONG_SIZE))
+      {
+        return false;
       }
 
       std::vector<double> _new_seq (length);
@@ -1152,6 +1330,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
         return false;
       }
 
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length, ACE_CDR::LONGDOUBLE_SIZE))
+      {
+        return false;
+      }
+
       std::vector<long double> _new_seq (length);
 #if (ACE_SIZEOF_LONG_DOUBLE == 16)
       if (!_strm.read_longdouble_array (_new_seq.data (), length))
@@ -1185,6 +1369,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
       if (_Bound && length > _Bound)
       {
         throw TAO_CORBA::BAD_PARAM ();
+      }
+
+      // Verify the minimum CDR storage before allocating.
+      if (!taox11_sequence_cdr_has_data (_strm, length, ACE_CDR::LONGDOUBLE_SIZE))
+      {
+        return false;
       }
 
       std::vector<long double> _new_seq (length);

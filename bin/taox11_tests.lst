@@ -92,6 +92,8 @@ tests/idl4/optional/run_test.pl:
 tests/idl4/struct_cppmapping/run_test.pl:
 tests/idl4/struct_inheritance/run_test.pl:
 tests/idl4/struct_inheritance/run_illegal_idl3_test.pl:
+tests/idl4/struct_inheritance/run_illegal_empty_sequence_test.pl:
+tests/idl4/struct_inheritance/run_illegal_empty_sequence_test.pl map_empty_sequence.idl:
 tests/idl4/union/run_test.pl:
 tests/idl4/union/run_illegal_idl3_test.pl:
 tests/illegal_idl/run_test.pl: !CROSS

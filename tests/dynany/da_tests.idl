@@ -11,6 +11,8 @@
 
 module DynAnyTests
 {
+  typedef any TestAny;
+
   valuetype BoxedLong long;
 
   valuetype ShortValue

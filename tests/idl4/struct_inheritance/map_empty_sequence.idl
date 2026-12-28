@@ -1,0 +1,10 @@
+/**
+ * @file    map_empty_sequence.idl
+ * @author  Johnny Willemsen
+ *
+ * @copyright Copyright (c) Remedy IT Expertise BV
+ */
+
+#include "sequence_empty_struct.idl"
+
+typedef map<long, EmptyStructSeq> EmptySequenceMap;
