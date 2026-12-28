@@ -21,7 +21,8 @@ namespace
   malformed_sequence_any (bool with_length)
   {
     tx::CORBA::Any any;
-    auto unknown = std::make_shared<tx::Unknown_IDL_Type> (DynAnyTests::_tc_test_seq);
+    tx::Unknown_IDL_Type::ref_type unknown =
+      std::make_shared<tx::Unknown_IDL_Type> (DynAnyTests::_tc_test_seq);
     if (with_length)
     {
       TAO_OutputCDR out;
