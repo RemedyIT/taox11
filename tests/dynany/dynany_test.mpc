@@ -18,6 +18,7 @@ project(*basic): taox11_server, taox11_dynamicany {
     test_dynarray.cpp
     test_dynenum.cpp
     test_dynsequence.cpp
+    test_dynsequence_cdr.cpp
     test_dynstruct.cpp
     test_dynunion.cpp
     test_dynvalue.cpp

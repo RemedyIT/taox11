@@ -19,7 +19,7 @@ project(*sequence_server): taox11_server {
   }
 }
 
-project(*sequence_client): taox11_client {
+project(*sequence_client): taox11_client, taox11_anytypecode {
   after += *sequence_idl
   Source_Files {
     client.cpp
@@ -28,6 +28,7 @@ project(*sequence_client): taox11_client {
     test_bounded_sequences.cpp
     test_cdr_length.cpp
     test_cdr_extract.cpp
+    test_ref_sequence_cdr.cpp
   }
   Source_Files {
     testC.cpp

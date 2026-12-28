@@ -52,7 +52,7 @@ namespace TAOX11_NAMESPACE
 
       // Get the CDR stream of the Any, if there isn't one, make one.
       TAOX11_CORBA::Any::impl_ref_type impl = any.impl ();
-      uint32_t length;
+      uint32_t length {};
       TAO_OutputCDR out;
       TAO_InputCDR cdr (static_cast<ACE_Message_Block *> (nullptr));
 
@@ -75,7 +75,10 @@ namespace TAOX11_NAMESPACE
 
       // If the any is a sequence, first 4 bytes of cdr hold the
       // length.
-      cdr.read_ulong (length);
+      if (!cdr.read_ulong (length) || length > cdr.length ())
+      {
+        throw DynamicAny::DynAny::InvalidValue ();
+      }
 
       // Resize the array.
       this->da_members_.reserve (length);
@@ -499,11 +502,14 @@ namespace TAOX11_NAMESPACE
           cdr = tmp_in;
         }
 
-        uint32_t arg_length;
+        uint32_t arg_length {};
 
         // If the any is a sequence, first 4 bytes of cdr hold the
         // length.
-        cdr.read_ulong (arg_length);
+        if (!cdr.read_ulong (arg_length) || arg_length > cdr.length ())
+        {
+          throw DynamicAny::DynAny::InvalidValue ();
+        }
 
         // If the array grows, we must do it now.
         if (arg_length > this->component_count_)

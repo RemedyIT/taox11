@@ -14,6 +14,9 @@
 #include "tao/x11/dynamic_any/dynanyfactory.h"
 #include "testlib/taox11_testlog.h"
 
+bool rejects_truncated_dynsequence (
+    IDL::traits<DynamicAny::DynAnyFactory>::ref_type dynany_factory);
+
 namespace
 {
   bool
@@ -90,6 +93,12 @@ Test_DynSequence::run_test ()
       return -1;
      }
      TAOX11_TEST_DEBUG <<"Test_DynAny::run_test narrowed dynany_factory" << std::endl;
+
+     if (!rejects_truncated_dynsequence (dynany_factory))
+     {
+       TAOX11_TEST_ERROR << "DynSequence accepted a truncated sequence Any" << std::endl;
+       ++this->error_count_;
+     }
 
      DynAnyAnalyzer analyzer (this->orb_,
                               dynany_factory);
