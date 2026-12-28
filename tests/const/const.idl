@@ -13,6 +13,8 @@ const pi_type pi_double = 3.142857;
 
 module Test
 {
+  enum Keyword { ordinary, class };
+  const Keyword template = class;
   const char ch_val = 'a';
   const char ch_val_1 = '\\';
   const char ch_val_2 = '\'';

@@ -186,6 +186,7 @@ int main (int /*argc*/, char* /*argv*/[])
     ++retval;
   }
   if (default_values.color_value () != Color::RED ||
+      default_values.keyword_value () != Color::_cxx_class ||
       default_values.typedef_color_value () != Color::GREEN)
   {
     TAOX11_TEST_ERROR << "default_values color values have an unexpected value" << std::endl;

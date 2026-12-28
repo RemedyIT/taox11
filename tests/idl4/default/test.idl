@@ -38,7 +38,8 @@ union TestUnion_Octet switch(short) {
 enum Color {
   GREEN,
   @default_literal RED,
-  BLUE
+  BLUE,
+  class
 };
 
 typedef Color ColorArray[5];
@@ -68,6 +69,7 @@ struct DefaultValues {
   @default('d') wchar wchar_value;
   DefaultWChar typedef_wchar_value;
   @default(RED) Color color_value;
+  @default(class) Color keyword_value;
   DefaultColor typedef_color_value;
   @default(true) boolean boolean_value;
   @default(42) octet octet_value;

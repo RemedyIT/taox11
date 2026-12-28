@@ -13,6 +13,8 @@
 
 #include <type_traits>
 
+static_assert (Test::_cxx_template == Test::Keyword::_cxx_class, "Unexpected keyword constant");
+
 const char test_ch('a');
 const char test_ch_quote('\'');
 const wchar_t test_wch_val = L'X';
