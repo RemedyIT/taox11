@@ -8,6 +8,101 @@
 #--------------------------------------------------------------------
 
 module IDL
+  module Cxx11
+    # Helpers to render C++ character and string literals.
+    #
+    # Ruby's String#dump is not suitable for this: it emits escapes that are
+    # not standard C++ (e.g. "\e", "\#") and hex escapes that are greedy in
+    # C++ ("\x01A" is a single character in C++). Non printable characters are
+    # therefore always emitted as 3 digit octal escapes, which are never greedy,
+    # and hex escapes are terminated by splitting the literal when needed.
+    module Literal
+      SIMPLE_ESCAPES = {
+        0x07 => '\\a', 0x08 => '\\b', 0x09 => '\\t', 0x0a => '\\n',
+        0x0b => '\\v', 0x0c => '\\f', 0x0d => '\\r', 0x5c => '\\\\'
+      }.freeze
+      HEXDIGITS = /\A[0-9a-fA-F]/.freeze
+
+      # escape a single character code for use in a literal with the given quote character
+      def self.escape_code(code, quote)
+        return SIMPLE_ESCAPES[code] if SIMPLE_ESCAPES.has_key?(code)
+        return "\\#{quote}" if code == quote.ord
+        return code.chr if code >= 0x20 && code < 0x7f
+        return format('\\%03o', code) if code <= 0o777
+
+        format('\\x%x', code)
+      end
+
+      # universal character name for a non ASCII unicode code point (fixed length, never greedy)
+      def self.ucn(code)
+        code <= 0xffff ? format('\\u%04X', code) : format('\\U%08X', code)
+      end
+
+      # narrow string literal from a (decoded) Ruby string; valid UTF-8 strings keep
+      # their non ASCII characters as universal character names (as String#dump did),
+      # anything else is emitted byte by byte
+      def self.string(str)
+        s = str.to_s
+        body = if (s.encoding == Encoding::UTF_8 || s.encoding == Encoding::US_ASCII) && s.valid_encoding?
+                 s.each_char.collect { |c| (o = c.ord) < 0x80 ? escape_code(o, '"') : ucn(o) }.join
+               else
+                 s.bytes.collect { |b| escape_code(b, '"') }.join
+               end
+        '"' + body + '"'
+      end
+
+      # wide string literal from the element list RIDL produces for wide string literals
+      def self.wstring(elements)
+        out = +'L"'
+        prev_hex = false
+        elements.each do |(elt, elv)|
+          case elt
+          when :char
+            out << '" L"' if prev_hex && HEXDIGITS =~ elv
+            out << elv.each_char.collect { |c| c.ord < 0x80 ? escape_code(c.ord, '"') : c }.join
+            prev_hex = false
+          when :esc_ch, :esc
+            out << "\\#{elv}"
+            prev_hex = false
+          when :oct
+            out << "\\#{elv.to_s.rjust(3, '0')}"
+            prev_hex = false
+          when :hex2, :hex4
+            if elv.to_s.empty?
+              out << '\\000'
+              prev_hex = false
+            else
+              out << "\\x#{elv}"
+              prev_hex = true
+            end
+          end
+        end
+        out << '"'
+      end
+
+      # wide character literal from the value RIDL produces for wide character literals
+      def self.wchar(v)
+        return "L'#{escape_code(v.to_i, "'")}'" if v.is_a?(::Integer)
+        return "L'#{escape_code(v.to_s.empty? ? 0 : v.to_s[0].ord, "'")}'" unless v.is_a?(::Array)
+
+        elt, elv = v
+        body = case elt
+               when :char
+                 elv.to_s.empty? ? '\\000' : (elv[0].ord < 0x80 ? escape_code(elv[0].ord, "'") : elv[0])
+               when :esc_ch, :esc
+                 "\\#{elv}"
+               when :oct
+                 "\\#{elv.to_s.rjust(3, '0')}"
+               when :hex2, :hex4
+                 elv.to_s.empty? ? '\\000' : "\\x#{elv}"
+               else
+                 '\\000'
+               end
+        "L'#{body}'"
+      end
+    end
+  end
+
   # define language mapping specific type customizations
 
   class Type
@@ -428,21 +523,7 @@ module IDL
       end
 
       def value_to_s(v, _scope = nil)
-        return 'L' + v.to_i.chr.dump.gsub('"', "'") if v.is_a?(::Integer)
-        return 'L' + v.to_s[0, 1].dump.gsub('"', "'") unless v.is_a?(::Array)
-
-        'L' + case v.first
-        when :char
-          "'#{v.last}'"
-        when :esc_ch, :esc
-          "'\\#{v.last}'"
-        when :oct
-          "'\\0#{v.last}'"
-        when :hex2, :hex4
-          "'\\x#{v.last}'"
-        else
-          ''
-        end
+        IDL::Cxx11::Literal.wchar(v)
       end
 
       def cdr_to_helper_type
@@ -514,7 +595,7 @@ module IDL
       end
 
       def value_to_s(v, _scope = nil)
-        v.dump
+        IDL::Cxx11::Literal.string(v)
       end
 
       def is_standard_type?
@@ -548,22 +629,9 @@ module IDL
       end
 
       def value_to_s(v, _scope = nil)
-        return 'L' + v.to_s.dump unless v.is_a?(::Array)
+        return IDL::Cxx11::Literal.wstring([[:char, v.to_s]]) unless v.is_a?(::Array)
 
-        'L"' + v.collect do |(elt, elv)|
-          case elt
-          when :char
-            elv
-          when :esc_ch, :esc
-            "\\#{elv}"
-          when :oct
-            "\\0#{elv}"
-          when :hex2, :hex4
-            "\\x#{elv}"
-          else
-            ''
-          end
-        end.join + '"'
+        IDL::Cxx11::Literal.wstring(v)
       end
 
       def is_standard_type?
