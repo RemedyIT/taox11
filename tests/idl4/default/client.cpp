@@ -150,6 +150,11 @@ int main (int /*argc*/, char* /*argv*/[])
     TAOX11_TEST_ERROR << "default_values.string_value() has an unexpected value" << std::endl;
     ++retval;
   }
+  if (default_values.escaped_string_value () != "\001A")
+  {
+    TAOX11_TEST_ERROR << "default_values.escaped_string_value() has an unexpected value" << std::endl;
+    ++retval;
+  }
   if (default_values.typedef_string_value () != "typedef string")
   {
     TAOX11_TEST_ERROR << "default_values.typedef_string_value() has an unexpected value" << std::endl;
@@ -158,6 +163,11 @@ int main (int /*argc*/, char* /*argv*/[])
   if (default_values.wstring_value () != L"direct wstring")
   {
     TAOX11_TEST_ERROR << "default_values.wstring_value() has an unexpected value" << std::endl;
+    ++retval;
+  }
+  if (default_values.escaped_wstring_value () != L"ABC")
+  {
+    TAOX11_TEST_ERROR << "default_values.escaped_wstring_value() has an unexpected value" << std::endl;
     ++retval;
   }
   if (default_values.typedef_wstring_value () != L"typedef wstring")

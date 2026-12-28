@@ -58,8 +58,10 @@ typedef ColorNoDefaultLiteral ColorNoDefaultLiteralArray[5];
 
 struct DefaultValues {
   @default("direct \"string\"") string string_value;
+  @default("\x01A") string escaped_string_value;
   DefaultString typedef_string_value;
   @default("direct wstring") wstring wstring_value;
+  @default("\x41BC") wstring escaped_wstring_value;
   DefaultWString typedef_wstring_value;
   @default('d') char char_value;
   DefaultChar typedef_char_value;
