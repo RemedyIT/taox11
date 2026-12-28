@@ -77,7 +77,7 @@ namespace TAOX11_NAMESPACE
       // length.
       if (!cdr.read_ulong (length) || length > cdr.length ())
       {
-        throw DynamicAny::DynAny::InvalidValue ();
+        throw CORBA::MARSHAL ();
       }
 
       // Resize the array.

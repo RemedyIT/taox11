@@ -26,7 +26,7 @@ rejects_truncated_dynsequence (
     dynany_factory->create_dyn_any (malformed_any);
     return false;
   }
-  catch (TAOX11_NAMESPACE::DynamicAny::DynAny::InvalidValue const&)
+  catch (TAOX11_NAMESPACE::CORBA::MARSHAL const&)
   {
   }
 

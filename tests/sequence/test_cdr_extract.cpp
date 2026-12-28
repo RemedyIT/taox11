@@ -21,9 +21,18 @@ namespace
 
   uint32_t Element::constructed {};
 
+  struct Empty
+  {
+  };
+
   bool operator>> (TAO_InputCDR& strm, Element& el)
   {
     return strm.read_octet (el.value);
+  }
+
+  bool operator>> (TAO_InputCDR&, Empty&)
+  {
+    return true;
   }
 
   struct FixedWidthStream
@@ -54,6 +63,17 @@ namespace
     std::vector<int32_t> seq;
     return !TAO_VERSIONED_NAMESPACE_NAME::taox11_sequence_cdr<int32_t>::extract (strm, seq) &&
            !strm.read_array_called;
+  }
+
+  template <typename T, typename SEQ>
+  bool extract (uint32_t length, uint32_t octets, SEQ& seq);
+
+  bool accepts_zero_size_sequence ()
+  {
+    std::vector<Empty> seq;
+    return extract<Empty> (3, 0, seq) && seq.size () == 3 &&
+           !extract<Empty> (TAO_VERSIONED_NAMESPACE_NAME::taox11_max_zero_size_sequence_length + 1,
+                            0, seq) && seq.size () == 3;
   }
 
   /// Extract a sequence from a stream with @a length as sequence length
@@ -114,5 +134,6 @@ test_cdr_extract ()
          rejects_truncated<float> () &&
          rejects_truncated<double> () &&
          rejects_truncated<long double> () &&
-         rejects_truncated_long_sequence ();
+         rejects_truncated_long_sequence () &&
+         accepts_zero_size_sequence ();
 }
