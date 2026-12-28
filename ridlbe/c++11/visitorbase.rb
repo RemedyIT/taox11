@@ -280,28 +280,17 @@ module IDL
         @node = nil
       end
 
-      # Render the value of a @default annotation as a C++ initializer expression
-      # for the given IDL type. String, character and enumerator values need type
-      # specific formatting (quotes, escapes, enum scope).
+      # RIDL stores annotation identifiers as symbols. The enum formatter expects an ordinal.
       def default_annotation_value(idl_type, value)
         rt = idl_type.resolved_type
-        case rt
-        when IDL::Type::String, IDL::Type::WString
-          (value.is_a?(::String) || value.is_a?(::Array)) ? rt.value_to_s(value) : value.to_s
-        when IDL::Type::Char
-          value.is_a?(::Integer) ? rt.value_to_s(value) : value.to_s
-        when IDL::Type::WChar
-          (value.is_a?(::Integer) || value.is_a?(::Array) || value.is_a?(::String)) ? rt.value_to_s(value) : value.to_s
-        when IDL::Type::Enum
-          ix = rt.node.enumerators.index { |e| e.name.to_s == value.to_s }
-          ix ? rt.value_to_s(ix) : value.to_s
-        when IDL::Type::Float
-          value.is_a?(::Numeric) ? rt.value_to_s(value.to_f) : value.to_s
-        when IDL::Type::Integer
-          value.is_a?(::Integer) ? rt.value_to_s(value) : value.to_s
-        else
-          value.to_s
+        if rt.is_a?(IDL::Type::Enum)
+          ordinal = rt.node.enumerators.index { |e| e.name.to_s == value.to_s }
+          return ordinal ? rt.value_to_s(ordinal) : value.to_s
         end
+        return value.to_s if value.is_a?(::Symbol)
+
+        value = value.to_f if rt.is_a?(IDL::Type::Float) && value.is_a?(::Integer)
+        rt.value_to_s(value)
       end
 
       def is_pod?
