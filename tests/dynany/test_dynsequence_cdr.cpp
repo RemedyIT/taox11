@@ -7,13 +7,12 @@
  * @copyright Copyright (c) Remedy IT Expertise BV
  */
 
-#include "tao/x11/anytypecode/any_unknown_type.h"
 #include "tao/x11/dynamic_any/dynanyfactory.h"
-
 #include "da_testsC.h"
 
-#include <exception>
-#include <string>
+using MarshalException = CORBA::MARSHAL;
+
+#include "tao/x11/anytypecode/any_unknown_type.h"
 
 namespace
 {
@@ -23,13 +22,11 @@ namespace
     DynAnyTests::TestAny any;
     Unknown_IDL_Type::ref_type unknown =
       std::make_shared<Unknown_IDL_Type> (DynAnyTests::_tc_test_seq);
+    TAO_OutputCDR out;
     if (with_length)
-    {
-      TAO_OutputCDR out;
       out.write_ulong (1);
-      TAO_InputCDR in (out);
-      unknown->_tao_get_cdr () = in;
-    }
+    TAO_InputCDR in (out);
+    unknown->_tao_get_cdr () = in;
     any.replace (std::move(unknown));
     return any;
   }
@@ -44,10 +41,8 @@ namespace
       dynany_factory->create_dyn_any (malformed_any);
       return false;
     }
-    catch (std::exception const& ex)
+    catch (MarshalException const&)
     {
-      if (std::string {ex.what ()} != "MARSHAL")
-        return false;
     }
 
     IDL::traits<DynamicAny::DynAny>::ref_type dynany =
