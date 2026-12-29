@@ -84,11 +84,12 @@ module RIDL
       #   'dds_data_writer'.camelize(:lower)        # => "ddsDataWriter"
       #   'test/my-foo'.camelize                    # => "Test::MyFoo"
       #
-      def camelize(_uppercase_first_letter = true)
-        self.dup.camelize!
+      def camelize(uppercase_first_letter = true)
+        self.dup.camelize!(uppercase_first_letter)
       end
 
       def camelize!(uppercase_first_letter = true)
+        uppercase_first_letter = false if uppercase_first_letter == :lower
         self.gsub!(/[^a-zA-Z0-9_]/, '_')
         if uppercase_first_letter
           self.sub!(/^[a-z\d]*/) { RIDL::CoreExt::String.acronyms[::Regexp.last_match(0)] || ::Regexp.last_match(0).capitalize }
