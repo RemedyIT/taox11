@@ -278,7 +278,8 @@ module IDL
           check_idl_type(idl_type.basetype)
         when IDL::Type::Map
           add_include('tao/x11/basic_argument_t.h')
-          check_idl_type(idl_type.basetype)
+          check_idl_type(idl_type.keytype)
+          check_idl_type(idl_type.valuetype)
         when IDL::Type::Array
           add_include('tao/x11/basic_argument_t.h')
           check_idl_type(idl_type.basetype)

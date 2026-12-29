@@ -187,7 +187,8 @@ module IDL
             add_pre_include('tao/AnyTypeCode/Sequence_TypeCode_Static.h') if generate_tao_anytypecode?
             unless node.is_local?
               check_idl_type(idl_type)
-              check_idl_type(idl_type.basetype)
+              check_idl_type(idl_type.keytype)
+              check_idl_type(idl_type.valuetype)
             end
           end
         end
@@ -226,7 +227,8 @@ module IDL
           check_idl_type(idl_type.basetype)
         when IDL::Type::Map
           # arg template included in P.h
-          check_idl_type(idl_type.basetype)
+          check_idl_type(idl_type.keytype)
+          check_idl_type(idl_type.valuetype)
         when IDL::Type::Array
           # arg template included in P.h
           check_idl_type(idl_type.basetype)

@@ -401,7 +401,8 @@ module IDL
               add_pre_include('tao/AnyTypeCode/Sequence_TypeCode_Static.h')
               unless node.is_local?
                 check_idl_type(idl_type)
-                check_idl_type(idl_type.basetype)
+                check_idl_type(idl_type.keytype)
+                check_idl_type(idl_type.valuetype)
               end
             end
           end
@@ -461,7 +462,8 @@ module IDL
           # stub arg template included in P.h
           add_include('tao/x11/portable_server/basic_sargument_t.h')
           add_include('tao/x11/map_cdr_t.h') unless params[:no_cdr_streaming]
-          check_idl_type(idl_type.basetype)
+          check_idl_type(idl_type.keytype)
+          check_idl_type(idl_type.valuetype)
         when IDL::Type::Array
           # stub arg template included in P.h
           add_include('tao/x11/portable_server/basic_sargument_t.h')

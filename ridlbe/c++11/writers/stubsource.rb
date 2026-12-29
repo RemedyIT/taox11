@@ -345,7 +345,8 @@ module IDL
               add_pre_include('tao/AnyTypeCode/Sequence_TypeCode_Static.h')
               unless node.is_local?
                 check_idl_type(idl_type)
-                check_idl_type(idl_type.basetype)
+                check_idl_type(idl_type.keytype)
+                check_idl_type(idl_type.valuetype)
               end
             end
           end
