@@ -125,21 +125,9 @@ module IDL
         node.enclosure
       end
 
+      # 'sendc_' prefix for the AMI operation; the AMI templates append the IDL name
       def sendc_prefix
-        prefix = 'sendc_'
-        again = true
-        # check if already an original operation name exists with the prefix.
-        # In that case add "ami_' until unique name is formed
-        while again
-          again = false
-          node.enclosure.operations.each { |_op|
-          if _op.cxxname == (prefix + node.cxxname)
-            prefix += 'ami_'
-            again = true
-          end
-        }
-        end
-        prefix
+        ami_sendc_prefix(node.name.to_s)
       end
 
       # template mapping

@@ -91,25 +91,11 @@ module IDL
         node.readonly
       end
 
-      # check if already an original operation name exists with the prefix.
-      # In that case add "ami_' until unique name is formed
+      # 'sendc_[ami_...]get_' / 'sendc_[ami_...]set_' prefix for the AMI attribute
+      # operations; the AMI templates append the IDL name
       def sendc_prefix(get_att = nil)
-        get_att_prefix = 'set_'
-        if get_att
-          get_att_prefix = 'get_'
-        end
-        prefix = 'sendc_'
-        again = true
-        while again
-          again = false
-          node.enclosure.attributes.each do |_attr|
-            if _attr.cxxname == (prefix + get_att_prefix + node.cxxname)
-              prefix += 'ami_'
-              again = true
-            end
-          end
-        end
-        prefix + get_att_prefix
+        get_att_prefix = get_att ? 'get_' : 'set_'
+        ami_sendc_prefix(get_att_prefix + node.name.to_s) + get_att_prefix
       end
 
       def sendc_prefix_get

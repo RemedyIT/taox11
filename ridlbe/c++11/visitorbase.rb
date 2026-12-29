@@ -280,6 +280,20 @@ module IDL
         @node = nil
       end
 
+      # Determine the AMI 'sendc_' prefix for an implied-IDL operation name.
+      # Following the CORBA Messaging spec, 'ami_' is inserted after 'sendc_'
+      # until the resulting name does not clash with any existing name in the
+      # defining interface or any of its base interfaces. Attributes are taken
+      # into account as well because their C++ accessors carry the attribute name.
+      def ami_sendc_prefix(opname)
+        encl = node.enclosure
+        with_bases = encl.is_a?(IDL::AST::Interface)
+        existing = (encl.operations(with_bases) + encl.attributes(with_bases)).collect { |n| n.cxxname.to_s }
+        prefix = 'sendc_'
+        prefix += 'ami_' while existing.include?(prefix + opname)
+        prefix
+      end
+
       def is_pod?
         self._idltype.is_pod?
       end
