@@ -707,8 +707,8 @@ module IDL
             :anytypecode_export_header,
             ::IDL::Cxx11::ExportHeaderWriter.new(options.anytypecode_export_macro, export_file, so, options))
       else
-        IDL.fatal('ERROR: it is not allowed to use -Gxhimpl without specifying the file with -Wb,impl_export_file=FILE, ' +
-                      '-Wb,impl_export_include=FILE or -Wb,base_export_include=FILE_PREFIX')
+        IDL.fatal('ERROR: it is not allowed to use -Gxhat without specifying the file with -Wb,anytypecode_export_file=FILE, ' +
+                      '-Wb,anytypecode_export_include=FILE or -Wb,base_export_include=FILE_PREFIX')
       end
     end
 
@@ -722,8 +722,8 @@ module IDL
             :stub_proxy_export_header,
             ::IDL::Cxx11::ExportHeaderWriter.new(options.stub_proxy_export_macro, export_file, so, options))
       else
-        IDL.fatal('ERROR: it is not allowed to use -Gxhimpl without specifying the file with -Wb,impl_export_file=FILE, ' +
-                      '-Wb,impl_export_include=FILE or -Wb,base_export_include=FILE_PREFIX')
+        IDL.fatal('ERROR: it is not allowed to use -Gxhcp without specifying the file with -Wb,stub_proxy_export_file=FILE, ' +
+                      '-Wb,stub_proxy_export_include=FILE or -Wb,base_export_include=FILE_PREFIX')
       end
     end
   end # Cxx11
