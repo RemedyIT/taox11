@@ -927,5 +927,5 @@ module IDL
         end
       end
     end # StubHeaderOSWriter
-end # Cxx11
+  end # Cxx11
 end # IDL

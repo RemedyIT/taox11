@@ -576,14 +576,14 @@ module IDL
     end
 
     module IdlType_Mixin
-     def idltype_name(scope = nil)
-       a = (scope && (scope == node)) ? node.name : ('::' + node.scoped_name)
-     end
+      def idltype_name(scope = nil)
+        (scope && (scope == node)) ? node.name : ('::' + node.scoped_name)
+      end
 
-     def idltype_unescaped_name(scope = nil)
-       a = (scope && (scope == node)) ? node.unescaped_name : ('::' + node.scoped_unescaped_name)
-     end
-   end
+      def idltype_unescaped_name(scope = nil)
+        (scope && (scope == node)) ? node.unescaped_name : ('::' + node.scoped_unescaped_name)
+      end
+    end
 
     module ReferenceType_Mixin
       def cxx_member_type(scope = nil, typedef = nil)

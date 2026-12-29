@@ -597,9 +597,9 @@ module IDL
         options[:ami_stub_outputdir] = options[:outputdir] unless options[:ami_stub_outputdir]
         unless options[:idlfile].nil?
           options[:ami_stub_output] = File.join(options[:ami_stub_outputdir], File.basename(options[:idlfile], options[:idlext]) + options[:ami_pfx] + options[:stub_pfx])
-            options[:ami_stub_output_src] = options[:ami_stub_output] + options[:src_ext]
-            options[:ami_stub_output_prx] = options[:ami_stub_output] + options[:proxy_pfx] + options[:hdr_ext]
-            options[:ami_stub_output] += options[:hdr_ext]
+          options[:ami_stub_output_src] = options[:ami_stub_output] + options[:src_ext]
+          options[:ami_stub_output_prx] = options[:ami_stub_output] + options[:proxy_pfx] + options[:hdr_ext]
+          options[:ami_stub_output] += options[:hdr_ext]
         end
         # open output file(s)
         if options[:ami_stub_output]
