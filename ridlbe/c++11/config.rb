@@ -472,8 +472,8 @@ module IDL
         end
         # only in case export header generation has been explicitly enabled will
         # we derive missing export parameters from base parameters
-        options.impl_export_macro = options.base_export_macro + '_STUB' + options.export_macro_pfx unless options.impl_export_macro || options.base_export_macro.nil?
-        options.impl_export_include = options.base_export_include + '_stub' + options.export_header_pfx unless options.impl_export_include || options.base_export_include.nil?
+        options.impl_export_macro = options.base_export_macro + '_IMPL' + options.export_macro_pfx unless options.impl_export_macro || options.base_export_macro.nil?
+        options.impl_export_include = options.base_export_include + '_impl' + options.export_header_pfx unless options.impl_export_include || options.base_export_include.nil?
       end
     end
 
