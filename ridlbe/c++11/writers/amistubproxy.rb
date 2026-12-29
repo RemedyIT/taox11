@@ -270,8 +270,7 @@ module IDL
         when IDL::Type::Struct,
              IDL::Type::Union
           add_include('tao/x11/basic_argument_t.h')
-        when IDL::AST::Valuetype,
-             IDL::AST::Valuebox
+        when IDL::Type::Valuebox
           add_include('tao/x11/basic_argument_t.h')
         when IDL::Type::Sequence
           add_include('tao/x11/basic_argument_t.h')
@@ -283,6 +282,7 @@ module IDL
           add_include('tao/x11/basic_argument_t.h')
           check_idl_type(idl_type.basetype)
         when IDL::Type::Valuetype
+          add_include('tao/x11/basic_argument_t.h')
           add_include('tao/Valuetype/Value_VarOut_T.h')
         end
       end
