@@ -259,7 +259,7 @@ module IDL
              IDL::Type::Float,
              IDL::Type::Void
         when IDL::Type::Enum,
-             IDL::Type::BitMask
+             IDL::Type::BitMask,
              IDL::Type::BitSet
           add_include('tao/x11/basic_argument_t.h')
         when IDL::Type::String
